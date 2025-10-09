@@ -88,7 +88,7 @@ export const topicDetails: Record<string, Topic> = {
 
 
             // importantQuestions: {
-            //     title: "Important Questions",
+            //     title: "Practice Questions",
             //     subtopics: [
             //         {
             //             key: "Unit 1",
@@ -240,7 +240,7 @@ export const topicDetails: Record<string, Topic> = {
             },
 
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
 
                 subtopics:
                     [
@@ -1342,7 +1342,7 @@ if __name__ == "__main__":
             },
 
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
 
                 subtopics:
                     [
@@ -1692,7 +1692,7 @@ if __name__ == "__main__":
             //     subtopics: []
             // },
             // importantQuestions: {
-            //     title: "Important Questions",
+            //     title: "Practice Questions",
             //     subtopics: []
             // },
 
@@ -1726,7 +1726,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1760,7 +1760,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1794,7 +1794,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1828,7 +1828,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1862,7 +1862,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1896,7 +1896,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1930,7 +1930,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1964,7 +1964,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
@@ -1999,7 +1999,7 @@ if __name__ == "__main__":
                 subtopics: []
             },
             importantQuestions: {
-                title: "Important Questions",
+                title: "Practice Questions",
                 subtopics: []
             },
 
