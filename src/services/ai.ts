@@ -2,11 +2,12 @@ export interface GeneratedQuestion {
   questionText: string;
   options: string[];
   correctAnswerIndex: number;
+  level?: string;
 }
 
 const OPENAI_API_URL = 'https://api.openai.com/v1/chat/completions';
 const DEFAULT_OLLAMA_BASE_URL = 'http://localhost:11434/api/chat';
-const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta';
+const GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1';
 const TOGETHER_API_URL = 'https://api.together.xyz/v1/chat/completions';
 const HUGGINGFACE_API_URL = 'https://api-inference.huggingface.co/models/';
 
@@ -15,27 +16,45 @@ const HUGGINGFACE_API_URL = 'https://api-inference.huggingface.co/models/';
  * Returns well-formed questions compatible with the app's Question type.
  * Implements cascading fallback: tries providers in order until one succeeds.
  */
-export async function generateQuizQuestions(topic: string, count: number = 10): Promise<GeneratedQuestion[]> {
+export async function generateQuizQuestions(topic: string, count: number = 10, level: string = 'basic'): Promise<GeneratedQuestion[]> {
   const apiKey = import.meta.env.VITE_OPENAI_API_KEY as string | undefined;
   const provider = (import.meta.env.VITE_AI_PROVIDER as string | undefined)?.toLowerCase();
   const ollamaModel = (import.meta.env.VITE_OLLAMA_MODEL as string | undefined) || 'llama3.1:8b';
   const ollamaBase = (import.meta.env.VITE_OLLAMA_BASE_URL as string | undefined) || DEFAULT_OLLAMA_BASE_URL;
   const geminiKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
-  const geminiModel = (import.meta.env.VITE_GEMINI_MODEL as string | undefined) || 'gemini-1.5-flash';
+  const geminiModel = (import.meta.env.VITE_GEMINI_MODEL as string | undefined) || 'gemini-2.0-flash-exp';
   const togetherKey = import.meta.env.VITE_TOGETHER_API_KEY as string | undefined;
   const huggingfaceKey = import.meta.env.VITE_HUGGINGFACE_API_KEY as string | undefined;
 
-  const systemPrompt = `You are an expert quiz setter. Create high-quality multiple-choice questions.
-Rules:
-- Topic-specific, accurate, and unambiguous
-- 4 options per question, one correct
-- No numbering or extra explanation
-- Difficulty: mixed beginner to intermediate
-- Output ONLY valid JSON array, no markdown fences`;
+  const systemPrompt = `You are an expert quiz setter. Create high-quality, UNIQUE multiple-choice questions.
+CRITICAL RULES:
+- Topic-specific, accurate, and unambiguous questions
+- EXACTLY 4 options per question, ONLY ONE correct answer
+- Questions must be COMPLETELY DIFFERENT from each other
+- Difficulty level: ${level} (basic=simple concepts, moderate=intermediate, semi-moderate=somewhat advanced, hard=complex/advanced)
+- Questions should test different aspects of the topic
+- Avoid repetitive question patterns
+- Make sure all 4 options are plausible but only one is correct
+- Output ONLY valid JSON array with no markdown, no explanations, no additional text`;
 
+  const timestamp = Date.now();
+  const randomSeed = Math.random().toString(36).substring(7);
   const userPrompt = `Topic: ${topic}
-Create ${count} multiple-choice questions.
-Return JSON array where each item has fields: questionText (string), options (array of 4 strings), correctAnswerIndex (0-3).`;
+Create ${count} COMPLETELY UNIQUE multiple-choice questions at ${level} difficulty level.
+Each question must:
+- Cover different aspects of the topic
+- Have exactly 4 options
+- Have only ONE correct answer
+- Be unambiguous and clear
+- Test different concepts
+- Be completely different from any previously generated questions
+
+Generation ID: ${timestamp}_${randomSeed}
+Focus on these specific areas: basic concepts, practical applications, common mistakes, advanced techniques.
+Return ONLY a JSON array where each item has:
+- questionText: string
+- options: array of exactly 4 strings
+- correctAnswerIndex: number (0-3)`;
 
   // Define providers to try in order of preference
   const providers = [
@@ -74,7 +93,7 @@ Return JSON array where each item has fields: questionText (string), options (ar
 
       if (content) {
         console.log(`Successfully generated questions with ${currentProvider.name}`);
-        return parseAndValidateQuestions(content, count);
+        return parseAndValidateQuestions(content, count, level);
       }
     } catch (error) {
       const errorMsg = `${currentProvider.name}: ${error instanceof Error ? error.message : 'Unknown error'}`;
@@ -245,7 +264,7 @@ async function tryOpenAI(systemPrompt: string, userPrompt: string, apiKey: strin
 }
 
 // Parse and validate the AI response
-function parseAndValidateQuestions(content: string, count: number): GeneratedQuestion[] {
+function parseAndValidateQuestions(content: string, count: number, level: string): GeneratedQuestion[] {
   if (!content || typeof content !== 'string') {
     throw new Error('Malformed AI response');
   }
@@ -305,6 +324,7 @@ function parseAndValidateQuestions(content: string, count: number): GeneratedQue
         questionText: String(q.questionText).trim(),
         options: q.options.map((o: any) => String(o)),
         correctAnswerIndex: Number.isInteger(correctIndex) && correctIndex >= 0 && correctIndex < 4 ? correctIndex : 0,
+        level: level,
       };
     });
 

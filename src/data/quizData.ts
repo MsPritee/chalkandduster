@@ -7,17 +7,20 @@ const quizData =
         {
           "questionText": "What is the output of 'print(type(5))'?",
           "options": ["<class 'int'>", "<class 'float'>", "<class 'str'>", "<class 'list'>"],
-          "correctAnswerIndex": 0
+          "correctAnswerIndex": 0,
+          "level": "basic"
         },
         {
           "questionText": "Which of the following is an immutable data type in Python?",
           "options": ["list", "dict", "tuple", "set"],
-          "correctAnswerIndex": 2
+          "correctAnswerIndex": 2,
+          "level": "basic"
         },
         {
           "questionText": "What does 'pip' stand for?",
           "options": ["Python Installation Package", "Preferred Installer Program", "Package Index for Python", "Program Installs Packages"],
-          "correctAnswerIndex": 1
+          "correctAnswerIndex": 1,
+          "level": "basic"
         },
         {
           "questionText": "Which keyword is used to define a function in Python?",
@@ -158,315 +161,315 @@ const quizData =
     },
 
     {
-      "topic": "Combinational and Sequential Design",
+      "topic": "CSD",
       "questions":
         [
           {
             "questionText": "The output of an AND gate is 1 if:",
             "options": ["All inputs are 0", "At least one input is 1", "All inputs are 1", "Inputs are different"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The output of an OR gate is 0 if:",
             "options": ["All inputs are 1", "All inputs are 0", "At least one input is 1", "Inputs are different"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The output of a NOT gate is:",
             "options": ["Same as input", "Double the input", "Inverse of input", "Always 1"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which of these is the Boolean expression for a NOR gate?",
             "options": ["(A + B)’", "(AB)’", "(A ⊕ B)’", "A + B"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate outputs 1 only when inputs are different?",
             "options": ["AND", "OR", "XOR", "NOR"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate outputs 1 only when inputs are the same?",
             "options": ["XOR", "XNOR", "NOR", "AND"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "If inputs A=1, B=0 in an AND gate, output is:",
             "options": ["0", "1", "A", "B"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The symbol '+' in Boolean algebra represents:",
             "options": ["NOT", "AND", "OR", "XOR"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The symbol '·' in Boolean algebra represents:",
             "options": ["NOT", "AND", "OR", "XOR"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The gate that is the inverse of AND is:",
             "options": ["OR", "NOR", "NAND", "XOR"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Idempotent Law states:",
             "options": ["A + A = A", "A · A = A", "Both a and b", "None"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Null Law: A + 1 = ?",
             "options": ["0", "1", "A", "A’"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Null Law: A · 0 = ?",
             "options": ["A", "0", "1", "A’"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Involution Law states:",
             "options": ["(A’)' = A", "A + 0 = A", "A + 1 = 1", "A · 1 = A"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The Complement Law: A + A’ = ?",
             "options": ["0", "1", "A", "A’"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The Complement Law: A · A’ = ?",
             "options": ["0", "1", "A", "A’"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Distributive Law: A + (B · C) = ?",
             "options": ["(A + B)(A + C)", "A · B + C", "A + B + C", "(A · B)(A · C)"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Absorption Law: A + (A · B) = ?",
             "options": ["A", "B", "A · B", "A + B"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Absorption Law: A · (A + B) = ?",
             "options": ["A", "B", "A · B", "A + B"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The dual of A + 0 = A is:",
             "options": ["A · 1 = A", "A · 0 = 0", "A + 1 = 1", "A’ = A"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "How many rows will a truth table have for 2 variables?",
             "options": ["2", "3", "4", "8"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "For 3 input variables, truth table has how many rows?",
             "options": ["4", "6", "8", "16"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The simplified form of A + AB is:",
             "options": ["A", "B", "A + B", "AB"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The simplified form of A(A + B) is:",
             "options": ["A + B", "A", "AB", "0"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "A + A’B simplifies to:",
             "options": ["A + B", "B", "A", "1"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "(A + B)(A + C) simplifies to:",
             "options": ["A + BC", "AB + AC", "A + B + C", "A · B · C"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "AB + A’B simplifies to:",
             "options": ["A + B", "B", "A", "AB"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "AB + A’C simplifies to:",
             "options": ["(A + C)(B + C)", "(A + B)(A’ + C)", "A + BC", "B + C"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The expression A ⊕ B is equivalent to:",
             "options": ["AB + A’B’", "AB’ + A’B", "(A + B)’", "(AB)’"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Expression AB + A’B’ is equal to:",
             "options": ["A ⊕ B", "A ⊙ B (XNOR)", "A + B", "AB"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Universal gates are:",
             "options": ["AND, OR", "NAND, NOR", "XOR, XNOR", "NOT, OR"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate is called an “inverter”?",
             "options": ["AND", "NOT", "OR", "XOR"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate is equivalent to a bubbled OR gate?",
             "options": ["NOR", "NAND", "XOR", "AND"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate is equivalent to a bubbled AND gate?",
             "options": ["OR", "XOR", "NAND", "NOR"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which law does the equation A + A = A represent?",
             "options": ["Identity", "Idempotent", "Absorption", "Involution"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which law does A + 1 = 1 represent?",
             "options": ["Null law", "Identity law", "Complement law", "Involution"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which law does (A + B)’ = A’B’ represent?",
             "options": ["De Morgan’s First Law", "De Morgan’s Second Law", "Distributive Law", "Identity Law"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which law does (AB)’ = A’ + B’ represent?",
             "options": ["De Morgan’s First Law", "De Morgan’s Second Law", "Absorption Law", "Null Law"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The algebra used to analyze digital circuits is:",
             "options": ["Boolean algebra", "Linear algebra", "Matrix algebra", "Ordinary algebra"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Boolean algebra was introduced by:",
             "options": ["Newton", "George Boole", "Leibniz", "De Morgan"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "A logic gate is a/an:",
             "options": ["Mechanical device", "Magnetic device", "Electronic circuit", "Optical device"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate is used to detect even parity?",
             "options": ["XOR", "XNOR", "NAND", "NOR"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which gate is used to detect odd parity?",
             "options": ["XOR", "XNOR", "AND", "NOR"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Expression (A + B)’ is equal to:",
             "options": ["A’ + B’", "A’B’", "AB", "A + B"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Expression (AB)’ is equal to:",
             "options": ["A’ + B’", "A + B", "AB’", "A’B"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "A + AB + AB’ simplifies to:",
             "options": ["A", "B", "1", "A + B"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Expression (A + A’) simplifies to:",
             "options": ["0", "1", "A", "A’"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Expression (A · A’) simplifies to:",
             "options": ["0", "1", "A", "A’"],
             "correctAnswerIndex": 0,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "The complement of (A + B)(A + C) is:",
             "options": ["A’ + B’ + C’", "A’B’ + C’", "A’B’C’", "A’ + BC"],
             "correctAnswerIndex": 1,
-            "difficulty": "Easy"
+            "level": "basic"
           },
           {
             "questionText": "Which of these is the correct truth table size for 4 input variables?",
             "options": ["8 rows", "12 rows", "16 rows", "20 rows"],
             "correctAnswerIndex": 2,
-            "difficulty": "Easy"
+            "level": "basic"
           }
 
 
         ]
     },
     {
-      "topic": "Linear Algebra",
+      "topic": "linear-equations",
       "questions": [
         {
           "questionText": "What is a scalar?",
@@ -932,7 +935,7 @@ const quizData =
       ]
     },
     {
-      "topic": "IoT",
+      "topic": "Internet-of-Things",
       "questions": [
         {
           "questionText": "Which of the following is a common communication protocol for IoT?",
@@ -1087,7 +1090,7 @@ const quizData =
       ]
     },
     {
-      "topic": "AI",
+      "topic": "Artificial-Intelligence",
       "questions": [
         {
           "questionText": "What is 'Machine Learning'?",
@@ -1403,181 +1406,181 @@ const quizData =
           "questionText": "What is the primary function of an assembler?",
           "options": ["To convert high-level language to machine code", "To convert assembly language to machine code", "To convert machine code to assembly language", "To execute assembly language programs"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "Which type of addressing mode is used when the operand is specified directly in the instruction?",
           "options": ["Register addressing", "Direct addressing", "Immediate addressing", "Indexed addressing"],
           "correctAnswerIndex": 2,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is a 'label' in assembly language?",
           "options": ["A data type", "A symbolic name for a memory location", "A type of instruction", "A constant value"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "The mnemonic 'MOV' stands for:",
           "options": ["Move", "Multiply", "Modulo", "Monitor"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What does a 'branch' instruction do?",
           "options": ["It moves data between registers", "It transfers control to a different part of the program", "It performs an arithmetic operation", "It loads data from memory"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the purpose of the 'stack' in assembly programming?",
           "options": ["To store permanent data", "To store return addresses for subroutines and local variables", "To perform arithmetic operations", "To store all program instructions"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which addressing mode uses a base register plus an offset to calculate the effective address?",
           "options": ["Direct addressing", "Register addressing", "Indexed addressing", "Base-relative addressing"],
           "correctAnswerIndex": 3,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is a 'macro' in assembly language?",
           "options": ["A large instruction", "A sequence of instructions that is assigned a name and can be invoked with that name", "A data structure", "A type of register"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "The 'JMP' instruction is an example of a:",
           "options": ["Conditional jump", "Unconditional jump", "Register-relative jump", "Direct jump"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the primary difference between a 'jump' and a 'call' instruction?",
           "options": ["A jump saves the return address, a call does not", "A call saves the return address, a jump does not", "A jump is conditional, a call is not", "A call is used for loops, a jump is not"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What does the 'PUSH' instruction do?",
           "options": ["It loads data into a register", "It saves the contents of a register onto the stack", "It retrieves data from the stack", "It performs an addition operation"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "The 'POP' instruction is the inverse of the 'PUSH' instruction. What does it do?",
           "options": ["Saves a value to the stack", "Retrieves a value from the stack", "Adds a value to the stack", "Deletes a value from the stack"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "In a subroutine, what instruction is typically used to return to the main program?",
           "options": ["RET", "JMP", "CALL", "INT"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is an 'interrupt' in the context of assembly programming?",
           "options": ["A software error", "A signal that causes the CPU to temporarily halt its current task", "A type of loop", "A data structure"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the purpose of an 'interrupt service routine' (ISR)?",
           "options": ["To handle keyboard input", "To handle a specific interrupt", "To perform a mathematical calculation", "To manage memory"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which type of instruction set architecture (ISA) has a large number of instructions?",
           "options": ["RISC (Reduced Instruction Set Computer)", "CISC (Complex Instruction Set Computer)", "VLIW (Very Long Instruction Word)", "DSP (Digital Signal Processor)"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which of the following is a pseudo-instruction?",
           "options": ["MOV", "ADD", "DB (Define Byte)", "JMP"],
           "correctAnswerIndex": 2,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the purpose of the 'EQU' directive?",
           "options": ["To define a new instruction", "To equate a symbolic name with a constant value", "To define a data block", "To start a new section of code"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What does a linker do in the assembly language development process?",
           "options": ["It converts the assembly code to machine code", "It combines multiple object files into a single executable file", "It loads the program into memory", "It debugs the program"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is 'self-modifying code'?",
           "options": ["Code that is written by a computer", "Code that can change its own instructions during execution", "Code that is executed in a loop", "Code that is optimized by the assembler"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "Which type of addressing mode is most flexible but also most complex?",
           "options": ["Immediate addressing", "Direct addressing", "Indirect addressing", "Indexed addressing with base"],
           "correctAnswerIndex": 3,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "The instruction 'ADD AX, BX' is an example of which addressing mode for the source operand (BX)?",
           "options": ["Immediate addressing", "Register addressing", "Direct addressing", "Indirect addressing"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is an 'opcode'?",
           "options": ["The part of an instruction that specifies the operation to be performed", "The operand of an instruction", "A type of register", "A memory address"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "The term 'operand' refers to:",
           "options": ["The operation to be performed", "The data on which an operation is performed", "A type of memory", "A specific register"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the purpose of the 'HLT' instruction?",
           "options": ["To perform a jump", "To halt the execution of the program", "To load data into a register", "To clear a register"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is 'pipelining' in a CPU?",
           "options": ["Executing a single instruction faster", "Executing multiple instructions simultaneously in different stages", "A type of memory management", "A type of interrupt handling"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the function of the 'NOP' instruction?",
           "options": ["It performs a complex operation", "It does nothing and serves as a time delay", "It is used for branching", "It loads data from memory"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is a 'compiler'?",
           "options": ["A program that converts a high-level language into machine code", "A program that converts assembly language into machine code", "A program that executes code line by line", "A program that links object files"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the advantage of using macros?",
           "options": ["They make the code run faster", "They reduce the size of the executable file", "They make the code more readable and reduce repetition", "They are easier to debug"],
           "correctAnswerIndex": 2,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the purpose of the 'END' directive?",
           "options": ["To halt the program execution", "To mark the end of the program", "To define a data segment", "To define a code segment"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         }
       ]
     },
@@ -1588,181 +1591,181 @@ const quizData =
           "questionText": "How many address lines does the 8085 microprocessor have?",
           "options": ["8", "16", "32", "64"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "The 8085 is an 8-bit microprocessor, which means:",
           "options": ["It has an 8-bit address bus", "It has an 8-bit data bus", "It has 8 registers", "It can perform 8 operations"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "Which register is the accumulator in the 8085?",
           "options": ["B register", "C register", "A register", "D register"],
           "correctAnswerIndex": 2,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the function of the 'Program Counter' (PC) in the 8085?",
           "options": ["To store the result of an operation", "To hold the address of the next instruction to be executed", "To count the number of instructions", "To store data"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "The 'Stack Pointer' (SP) is a ____-bit register.",
           "options": ["8", "16", "32", "64"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the purpose of the 'READY' signal?",
           "options": ["To indicate that the CPU is ready to execute an instruction", "To indicate that the memory is ready to send or receive data", "To indicate that a peripheral device is ready", "To reset the microprocessor"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which of these is a hardware interrupt of the 8085?",
           "options": ["RST 5.5", "RST 7.5", "TRAP", "All of the above"],
           "correctAnswerIndex": 3,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which instruction is used to load an 8-bit data into the accumulator?",
           "options": ["MOV A, B", "LDA", "MVI A, 8-bit data", "LXI B, 16-bit data"],
           "correctAnswerIndex": 2,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the purpose of the 'ALE' signal?",
           "options": ["Address Latch Enable", "Arithmetic Logic Enable", "Address Link Enable", "Analog Latch Enable"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which signal is used to reset the 8085 microprocessor?",
           "options": ["READY", "HOLD", "RESET IN", "INTR"],
           "correctAnswerIndex": 2,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the role of the 'Address Bus'?",
           "options": ["To carry data to and from memory", "To specify the memory location or I/O port", "To carry control signals", "To carry power to the components"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the size of the instruction set of the 8085?",
           "options": ["74 instructions", "246 instructions", "256 instructions", "80 instructions"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "Which of these is a software interrupt?",
           "options": ["TRAP", "RST 6.5", "RST 7", "RST 7.5"],
           "correctAnswerIndex": 2,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "The 8085 has a multiplexed address/data bus. What does this mean?",
           "options": ["The same set of pins is used for both address and data", "It can perform both arithmetic and logic operations", "It has separate buses for address and data", "It can handle both 8-bit and 16-bit data"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "The instruction 'HLT' is used to:",
           "options": ["Load data", "Halt the program execution", "Jump to a new address", "Clear the accumulator"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the size of the flag register in the 8085?",
           "options": ["8-bit", "16-bit", "4-bit", "32-bit"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which of the following flags is not present in the 8085?",
           "options": ["Carry Flag", "Zero Flag", "Overflow Flag", "Parity Flag"],
           "correctAnswerIndex": 2,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the purpose of the 'INTR' pin?",
           "options": ["To request a hardware interrupt", "To hold the CPU", "To reset the CPU", "To enable a device"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "The instruction 'DAD B' performs which operation?",
           "options": ["Add B and A", "Add B to A", "Add the contents of the B-C pair to H-L pair", "Decrement the B register"],
           "correctAnswerIndex": 2,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is a 'TRAP' interrupt?",
           "options": ["An optional interrupt", "A non-maskable interrupt", "A software interrupt", "A conditional interrupt"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the purpose of the 'HOLD' signal?",
           "options": ["To halt the CPU", "To request the CPU to release the buses", "To reset the CPU", "To initiate an interrupt"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which of the following is a 16-bit register pair?",
           "options": ["B-C", "D-E", "H-L", "All of the above"],
           "correctAnswerIndex": 3,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the function of the 'Control Bus'?",
           "options": ["To carry data", "To specify the memory location", "To carry signals that control the system's operations", "To provide power"],
           "correctAnswerIndex": 2,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "Which instruction pushes the contents of the accumulator onto the stack?",
           "options": ["PUSH B", "PUSH PSW", "POP B", "POP PSW"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "The 8085 operates at a clock frequency of:",
           "options": ["1 MHz", "3 MHz", "5 MHz", "10 MHz"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the instruction 'LXI H, 2050H' used for?",
           "options": ["To load data into register H", "To load the 16-bit address 2050H into the H-L pair", "To exchange the contents of H and L", "To load data from memory address 2050H"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "The term 'PSW' in the context of the 8085 stands for:",
           "options": ["Program Status Word", "Program Start Word", "Processor Status Word", "Processor Start Word"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the purpose of the 'S0' and 'S1' pins?",
           "options": ["To provide clock signals", "To indicate the type of machine cycle being performed", "To handle interrupts", "To enable the bus"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "Which instruction is used to exchange the contents of the H-L register pair with the stack?",
           "options": ["XCHG", "SPHL", "PCHL", "XTHL"],
           "correctAnswerIndex": 3,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the function of the 'SID' pin?",
           "options": ["Serial Output Data", "Serial Input Data", "Status Input Data", "Status Output Data"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         }
       ]
     },
@@ -1773,181 +1776,181 @@ const quizData =
           "questionText": "What is the binary equivalent of the decimal number 7?",
           "options": ["0110", "0111", "1000", "1100"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "Which logic gate outputs a '1' only when all inputs are '1'?",
           "options": ["OR", "AND", "XOR", "NOT"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is a 'flip-flop'?",
           "options": ["A combinational circuit that stores one bit of data", "A sequential circuit that stores one bit of data", "A type of logic gate", "An arithmetic circuit"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What does a 'full adder' circuit do?",
           "options": ["Adds two binary digits", "Adds two binary digits and a carry-in bit", "Multiplies two binary digits", "Subtracts two binary digits"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What does 'CPU' stand for?",
           "options": ["Central Processing Unit", "Central Peripheral Unit", "Computer Processing Unit", "Central Power Unit"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "Which type of memory is volatile and loses its data when power is turned off?",
           "options": ["ROM (Read-Only Memory)", "RAM (Random-Access Memory)", "Hard Drive", "Flash Memory"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is 'pipelining' in a CPU?",
           "options": ["A technique to execute multiple instructions in a single clock cycle", "A technique to execute multiple instructions in parallel stages", "A method for data storage", "A method for power management"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the role of the 'Control Unit' in a CPU?",
           "options": ["To perform arithmetic and logic operations", "To store data", "To direct the flow of data and instructions", "To connect to external devices"],
           "correctAnswerIndex": 2,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is a 'multiplexer'?",
           "options": ["A circuit that selects one of many input signals and routes it to a single output", "A circuit that takes a single input and routes it to multiple outputs", "A circuit that adds multiple signals", "A circuit that multiplies signals"],
           "correctAnswerIndex": 0,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is a 'register'?",
           "options": ["A large block of memory", "A small, high-speed storage location within the CPU", "A type of logic gate", "A type of bus"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the hexadecimal equivalent of the decimal number 11?",
           "options": ["A", "B", "10", "C"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the purpose of an 'interrupt' in a digital system?",
           "options": ["To pause the CPU for a short time", "To allow the CPU to respond to an external event", "To reset the system", "To perform a calculation"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is a 'bus' in computer architecture?",
           "options": ["A large block of memory", "A set of parallel wires that connect various components of a computer", "A type of CPU", "A type of peripheral device"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the main function of the 'Arithmetic Logic Unit' (ALU)?",
           "options": ["To perform arithmetic and logical operations", "To store data", "To control the flow of data", "To handle I/O operations"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is 'Moore's Law'?",
           "options": ["The number of transistors on a microchip doubles approximately every two years", "The speed of a processor doubles every year", "The cost of a computer doubles every two years", "The size of a computer halves every two years"],
           "correctAnswerIndex": 0,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the 'Von Neumann architecture'?",
           "options": ["An architecture where instructions and data are stored in separate memories", "An architecture where instructions and data are stored in the same memory", "An architecture that uses multiple CPUs", "An architecture that uses only one bus"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the difference between a 'microprocessor' and a 'microcontroller'?",
           "options": ["A microprocessor has a CPU only, while a microcontroller integrates a CPU with memory and I/O peripherals", "A microprocessor is faster than a microcontroller", "A microcontroller is more expensive than a microprocessor", "A microprocessor is used in embedded systems, a microcontroller is not"],
           "correctAnswerIndex": 0,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is a 'cache memory'?",
           "options": ["A type of slow, large memory", "A small, fast memory that stores frequently accessed data and instructions", "A type of permanent storage", "A type of optical memory"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is a 'sequential circuit'?",
           "options": ["A circuit whose output depends only on the present input values", "A circuit whose output depends on the present and past input values", "A circuit that performs arithmetic operations", "A circuit that only uses AND gates"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "Which type of logic family is known for low power consumption?",
           "options": ["TTL (Transistor-Transistor Logic)", "ECL (Emitter-Coupled Logic)", "CMOS (Complementary Metal-Oxide Semiconductor)", "NMOS (N-type Metal-Oxide-Semiconductor)"],
           "correctAnswerIndex": 2,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is a 'decoder'?",
           "options": ["A circuit that converts a binary code into multiple output lines", "A circuit that combines multiple inputs into a single output", "A circuit that stores data", "A circuit that amplifies a signal"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is the purpose of a 'clock signal' in a synchronous digital system?",
           "options": ["To provide power", "To synchronize the operations of all components", "To perform arithmetic operations", "To store data"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the main advantage of RISC (Reduced Instruction Set Computer) architecture?",
           "options": ["Complex instructions", "Simple, fast instructions that execute in one clock cycle", "Large number of addressing modes", "High power consumption"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the output of a 'NAND' gate when both inputs are '1'?",
           "options": ["0", "1", "undefined", "error"],
           "correctAnswerIndex": 0,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is a 'micro-operation'?",
           "options": ["A complex instruction", "An elementary operation performed on data stored in registers", "A type of memory", "A type of interrupt"],
           "correctAnswerIndex": 1,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the purpose of a 'counter'?",
           "options": ["To perform arithmetic operations", "To store data", "A sequential circuit that counts a number of clock pulses", "To select one of many inputs"],
           "correctAnswerIndex": 2,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "What is a 'cache hit'?",
           "options": ["When the requested data is not found in the cache", "When the requested data is found in the cache", "A type of error", "A type of interrupt"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         },
         {
           "questionText": "What is the function of the 'program counter' (PC)?",
           "options": ["To store the result of an operation", "To hold the address of the next instruction to be executed", "To count the number of instructions", "To store data"],
           "correctAnswerIndex": 1,
-          "difficulty": "Easy"
+          "level": "basic"
         },
         {
           "questionText": "Which type of system uses a common bus for both data and instructions?",
           "options": ["Von Neumann architecture", "Harvard architecture", "RISC architecture", "CISC architecture"],
           "correctAnswerIndex": 0,
-          "difficulty": "Hard"
+          "level": "hard"
         },
         {
           "questionText": "What is the function of a 'demultiplexer'?",
           "options": ["A circuit that selects one of many inputs", "A circuit that takes a single input and distributes it to multiple outputs", "A circuit that stores data", "A circuit that adds multiple signals"],
           "correctAnswerIndex": 1,
-          "difficulty": "Moderate"
+          "level": "moderate"
         }
       ]
     },
@@ -1955,96 +1958,96 @@ const quizData =
       "topic": "JavaScript (ES6+)",
       "category": "Programming",
       "questions": [
-        { "questionText": "Which keyword declares a block-scoped variable?", "options": ["var", "let", "function", "static"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "What does const guarantee?", "options": ["Immutability of object", "No reassignment of the binding", "Deep freeze", "Compile-time constant"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which method creates a new array from mapping each element?", "options": ["forEach", "map", "reduce", "filter"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "What is the value of typeof null?", "options": ["null", "object", "undefined", "number"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which syntax spreads array elements into a new array?", "options": ["...arr", "*arr", "&arr", "spread(arr)"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Default parameter syntax is:", "options": ["function f(a=1){}", "function f(default a=1){}", "function f(a:=1){}", "function f(a==1){}"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "What does Array.prototype.reduce return when no initial value and empty array?", "options": ["0", "undefined", "TypeError", "null"], "correctAnswerIndex": 2, "difficulty": "Moderate" },
-        { "questionText": "Which statement is true about arrow functions?", "options": ["They have their own this", "They don't have their own this", "They are constructors", "They hoist like function declarations"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which string method returns an array by a separator?", "options": ["split", "slice", "substr", "trim"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Promise.all rejects when:", "options": ["Any promise rejects", "All promises resolve", "First promise resolves", "After timeout"], "correctAnswerIndex": 0, "difficulty": "Moderate" }
+        { "questionText": "Which keyword declares a block-scoped variable?", "options": ["var", "let", "function", "static"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "What does const guarantee?", "options": ["Immutability of object", "No reassignment of the binding", "Deep freeze", "Compile-time constant"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which method creates a new array from mapping each element?", "options": ["forEach", "map", "reduce", "filter"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "What is the value of typeof null?", "options": ["null", "object", "undefined", "number"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which syntax spreads array elements into a new array?", "options": ["...arr", "*arr", "&arr", "spread(arr)"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Default parameter syntax is:", "options": ["function f(a=1){}", "function f(default a=1){}", "function f(a:=1){}", "function f(a==1){}"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "What does Array.prototype.reduce return when no initial value and empty array?", "options": ["0", "undefined", "TypeError", "null"], "correctAnswerIndex": 2, "level": "moderate" },
+        { "questionText": "Which statement is true about arrow functions?", "options": ["They have their own this", "They don't have their own this", "They are constructors", "They hoist like function declarations"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which string method returns an array by a separator?", "options": ["split", "slice", "substr", "trim"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Promise.all rejects when:", "options": ["Any promise rejects", "All promises resolve", "First promise resolves", "After timeout"], "correctAnswerIndex": 0, "level": "moderate" }
       ]
     },
     {
       "topic": "TypeScript",
       "category": "Programming",
       "questions": [
-        { "questionText": "Which is a TypeScript feature?", "options": ["Static typing", "JIT compilation", "Bytecode", "Native DOM"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "What does the 'any' type imply?", "options": ["Strict type", "No type checking", "Only number", "Only object"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which compiles TS to JS?", "options": ["tsc", "node", "babel-only", "npm"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which is correct interface syntax?", "options": ["interface A {}", "class interface A {}", "type interface A = {}", "declare A interface {}"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "What is 'unknown' vs 'any'?", "options": ["unknown is assignable to anything", "unknown requires type narrowing", "any is safer", "both identical"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which enables strict null checks?", "options": ["strictNullChecks", "noImplicitAny", "noEmit", "skipLibCheck"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "How to define a generic function?", "options": ["function f<T>(x:T):T", "function<T> f(x):x", "generic f(x)", "template f<T>(x)"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which narrows a union type?", "options": ["Type guards", "Enums", "Namespaces", "Triple equals off"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which config file controls TS options?", "options": ["tsconfig.json", "typescript.json", "package.json", "babel.config"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "What does 'never' represent?", "options": ["Nullable", "No return/throws", "Unknown type", "Any type"], "correctAnswerIndex": 1, "difficulty": "Moderate" }
+        { "questionText": "Which is a TypeScript feature?", "options": ["Static typing", "JIT compilation", "Bytecode", "Native DOM"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "What does the 'any' type imply?", "options": ["Strict type", "No type checking", "Only number", "Only object"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which compiles TS to JS?", "options": ["tsc", "node", "babel-only", "npm"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which is correct interface syntax?", "options": ["interface A {}", "class interface A {}", "type interface A = {}", "declare A interface {}"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "What is 'unknown' vs 'any'?", "options": ["unknown is assignable to anything", "unknown requires type narrowing", "any is safer", "both identical"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which enables strict null checks?", "options": ["strictNullChecks", "noImplicitAny", "noEmit", "skipLibCheck"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "How to define a generic function?", "options": ["function f<T>(x:T):T", "function<T> f(x):x", "generic f(x)", "template f<T>(x)"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which narrows a union type?", "options": ["Type guards", "Enums", "Namespaces", "Triple equals off"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which config file controls TS options?", "options": ["tsconfig.json", "typescript.json", "package.json", "babel.config"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "What does 'never' represent?", "options": ["Nullable", "No return/throws", "Unknown type", "Any type"], "correctAnswerIndex": 1, "level": "moderate" }
       ]
     },
     {
       "topic": "Java",
       "category": "Programming",
       "questions": [
-        { "questionText": "Java is:", "options": ["Compiled to bytecode", "Interpreted to Python", "Purely compiled to native", "Only JIT"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which is not a primitive?", "options": ["int", "boolean", "String", "char"], "correctAnswerIndex": 2, "difficulty": "Easy" },
-        { "questionText": "Which keyword prevents inheritance?", "options": ["final", "static", "sealed", "private"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which collection does not allow duplicates?", "options": ["List", "Set", "Queue", "ArrayList"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which handles exceptions?", "options": ["try-catch", "guard", "recover", "trap"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "StringBuilder is:", "options": ["Immutable", "Mutable", "Thread-safe", "A wrapper of char[] only"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which method starts a thread?", "options": ["run()", "start()", "execute()", "begin()"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which package is default imported?", "options": ["java.lang", "java.util", "java.io", "java.net"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which feature supports multiple implementations?", "options": ["Polymorphism", "Encapsulation", "Abstraction", "Overloading only"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which stream reads bytes?", "options": ["Reader", "InputStream", "Writer", "PrintWriter"], "correctAnswerIndex": 1, "difficulty": "Moderate" }
+        { "questionText": "Java is:", "options": ["Compiled to bytecode", "Interpreted to Python", "Purely compiled to native", "Only JIT"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which is not a primitive?", "options": ["int", "boolean", "String", "char"], "correctAnswerIndex": 2, "level": "basic" },
+        { "questionText": "Which keyword prevents inheritance?", "options": ["final", "static", "sealed", "private"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which collection does not allow duplicates?", "options": ["List", "Set", "Queue", "ArrayList"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which handles exceptions?", "options": ["try-catch", "guard", "recover", "trap"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "StringBuilder is:", "options": ["Immutable", "Mutable", "Thread-safe", "A wrapper of char[] only"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which method starts a thread?", "options": ["run()", "start()", "execute()", "begin()"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which package is default imported?", "options": ["java.lang", "java.util", "java.io", "java.net"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which feature supports multiple implementations?", "options": ["Polymorphism", "Encapsulation", "Abstraction", "Overloading only"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which stream reads bytes?", "options": ["Reader", "InputStream", "Writer", "PrintWriter"], "correctAnswerIndex": 1, "level": "moderate" }
       ]
     },
     {
       "topic": "C/C++",
       "category": "Programming",
       "questions": [
-        { "questionText": "Which header is for printf in C?", "options": ["stdio.h", "stdlib.h", "string.h", "math.h"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which is true about pointers?", "options": ["Store values only", "Store addresses", "Store types", "Store sizes"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which operator allocates memory in C++?", "options": ["malloc", "new", "calloc", "realloc"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "RAII stands for:", "options": ["Resource Acquisition Is Initialization", "Random Access Immediate Init", "Resource Access In Interface", "None"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which is not a C storage class?", "options": ["auto", "register", "dynamic", "static"], "correctAnswerIndex": 2, "difficulty": "Moderate" },
-        { "questionText": "Which supports function overloading?", "options": ["C", "C++", "Both", "Neither"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Virtual functions enable:", "options": ["Compile-time polymorphism", "Run-time polymorphism", "No polymorphism", "Templates"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which container maintains order and allows duplicates?", "options": ["std::set", "std::multiset", "std::unordered_set", "std::map"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which specifier prevents inheritance in C++11+?", "options": ["final", "sealed", "override", "friend"], "correctAnswerIndex": 0, "difficulty": "Hard" },
-        { "questionText": "Which is UB in C?", "options": ["Accessing out-of-bounds array", "Using printf", "Integer addition", "Pointer comparison within array"], "correctAnswerIndex": 0, "difficulty": "Hard" }
+        { "questionText": "Which header is for printf in C?", "options": ["stdio.h", "stdlib.h", "string.h", "math.h"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which is true about pointers?", "options": ["Store values only", "Store addresses", "Store types", "Store sizes"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which operator allocates memory in C++?", "options": ["malloc", "new", "calloc", "realloc"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "RAII stands for:", "options": ["Resource Acquisition Is Initialization", "Random Access Immediate Init", "Resource Access In Interface", "None"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which is not a C storage class?", "options": ["auto", "register", "dynamic", "static"], "correctAnswerIndex": 2, "level": "moderate" },
+        { "questionText": "Which supports function overloading?", "options": ["C", "C++", "Both", "Neither"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Virtual functions enable:", "options": ["Compile-time polymorphism", "Run-time polymorphism", "No polymorphism", "Templates"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which container maintains order and allows duplicates?", "options": ["std::set", "std::multiset", "std::unordered_set", "std::map"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which specifier prevents inheritance in C++11+?", "options": ["final", "sealed", "override", "friend"], "correctAnswerIndex": 0, "level": "hard" },
+        { "questionText": "Which is UB in C?", "options": ["Accessing out-of-bounds array", "Using printf", "Integer addition", "Pointer comparison within array"], "correctAnswerIndex": 0, "level": "hard" }
       ]
     },
     {
       "topic": "C#",
       "category": "Programming",
       "questions": [
-        { "questionText": "C# primarily runs on:", "options": ["JVM", "CLR/.NET", "CPython", "V8"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which declares an auto-implemented property?", "options": ["public int X;", "public int X {get; set;}", "int X();", "var X => 0;"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "LINQ stands for:", "options": ["Language Integrated Query", "Linked Integrated Query", "Language Internal Query", "Linguistic Query"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "async methods typically return:", "options": ["void only", "Task/Task<T>", "Thread", "IEnumerable"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "Which is value type?", "options": ["class", "record", "struct", "delegate"], "correctAnswerIndex": 2, "difficulty": "Easy" },
-        { "questionText": "Which adds null-safety annotations?", "options": ["Nullable reference types", "Generics", "Tuples", "Dynamics"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which pattern matches types and properties?", "options": ["Pattern matching", "Visitor", "Factory", "Proxy"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Entity Framework is:", "options": ["Logging lib", "ORM", "Web server", "Unit test lib"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which keyword prevents inheritance?", "options": ["sealed", "final", "static", "private"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which is not a valid access modifier?", "options": ["public", "internal", "protected", "friend"], "correctAnswerIndex": 3, "difficulty": "Easy" }
+        { "questionText": "C# primarily runs on:", "options": ["JVM", "CLR/.NET", "CPython", "V8"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which declares an auto-implemented property?", "options": ["public int X;", "public int X {get; set;}", "int X();", "var X => 0;"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "LINQ stands for:", "options": ["Language Integrated Query", "Linked Integrated Query", "Language Internal Query", "Linguistic Query"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "async methods typically return:", "options": ["void only", "Task/Task<T>", "Thread", "IEnumerable"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "Which is value type?", "options": ["class", "record", "struct", "delegate"], "correctAnswerIndex": 2, "level": "basic" },
+        { "questionText": "Which adds null-safety annotations?", "options": ["Nullable reference types", "Generics", "Tuples", "Dynamics"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which pattern matches types and properties?", "options": ["Pattern matching", "Visitor", "Factory", "Proxy"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Entity Framework is:", "options": ["Logging lib", "ORM", "Web server", "Unit test lib"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which keyword prevents inheritance?", "options": ["sealed", "final", "static", "private"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which is not a valid access modifier?", "options": ["public", "internal", "protected", "friend"], "correctAnswerIndex": 3, "level": "basic" }
       ]
     },
     {
       "topic": "Python Data Structures",
       "category": "Programming",
       "questions": [
-        { "questionText": "Which is immutable?", "options": ["list", "tuple", "dict", "set"], "correctAnswerIndex": 1, "difficulty": "Easy" },
-        { "questionText": "Which creates a set?", "options": ["{1,2,3}", "[1,2,3]", "(1,2,3)", "set[1,2,3]"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Dictionary keys must be:", "options": ["Mutable", "Hashable", "Strings", "Numbers"], "correctAnswerIndex": 1, "difficulty": "Moderate" },
-        { "questionText": "List comprehension syntax:", "options": ["[f(x) for x in xs]", "map(f,xs)", "{f(x) for x}", "(f(x) for x)"], "correctAnswerIndex": 0, "difficulty": "Easy" },
-        { "questionText": "Which removes and returns last list item?", "options": ["remove", "discard", "pop", "shift"], "correctAnswerIndex": 2, "difficulty": "Easy" },
-        { "questionText": "deque from collections is ideal for:", "options": ["O(1) append/pop ends", "Sorting", "Hashing", "Matrix ops"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which ensures unique elements with fast membership?", "options": ["list", "tuple", "set", "deque"], "correctAnswerIndex": 2, "difficulty": "Easy" },
-        { "questionText": "Which merges two dicts (Py3.9+)?", "options": ["a+b", "{**a, **b}", "a|b", "a.extend(b)"], "correctAnswerIndex": 2, "difficulty": "Moderate" },
-        { "questionText": "Heapq implements:", "options": ["Binary heap", "Fibonacci heap", "BST", "AVL"], "correctAnswerIndex": 0, "difficulty": "Moderate" },
-        { "questionText": "Which structure is best for LRU cache keys?", "options": ["list", "set", "OrderedDict", "array"], "correctAnswerIndex": 2, "difficulty": "Hard" }
+        { "questionText": "Which is immutable?", "options": ["list", "tuple", "dict", "set"], "correctAnswerIndex": 1, "level": "basic" },
+        { "questionText": "Which creates a set?", "options": ["{1,2,3}", "[1,2,3]", "(1,2,3)", "set[1,2,3]"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Dictionary keys must be:", "options": ["Mutable", "Hashable", "Strings", "Numbers"], "correctAnswerIndex": 1, "level": "moderate" },
+        { "questionText": "List comprehension syntax:", "options": ["[f(x) for x in xs]", "map(f,xs)", "{f(x) for x}", "(f(x) for x)"], "correctAnswerIndex": 0, "level": "basic" },
+        { "questionText": "Which removes and returns last list item?", "options": ["remove", "discard", "pop", "shift"], "correctAnswerIndex": 2, "level": "basic" },
+        { "questionText": "deque from collections is ideal for:", "options": ["O(1) append/pop ends", "Sorting", "Hashing", "Matrix ops"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which ensures unique elements with fast membership?", "options": ["list", "tuple", "set", "deque"], "correctAnswerIndex": 2, "level": "basic" },
+        { "questionText": "Which merges two dicts (Py3.9+)?", "options": ["a+b", "{**a, **b}", "a|b", "a.extend(b)"], "correctAnswerIndex": 2, "level": "moderate" },
+        { "questionText": "Heapq implements:", "options": ["Binary heap", "Fibonacci heap", "BST", "AVL"], "correctAnswerIndex": 0, "level": "moderate" },
+        { "questionText": "Which structure is best for LRU cache keys?", "options": ["list", "set", "OrderedDict", "array"], "correctAnswerIndex": 2, "level": "hard" }
       ]
     }
   ]

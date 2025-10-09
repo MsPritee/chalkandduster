@@ -136,10 +136,10 @@ const PdfViewer: React.FC<PdfViewerProps> = ({
         )}
       </div>
 
-      <p className="mt-2 text-xs text-gray-500">
+      {/* <p className="mt-2 text-xs text-gray-500">
         If the PDF does not load, switch between <span className="font-medium">Google</span> and <span className="font-medium">Direct</span> above.
         Some hosts block embedding (X-Frame-Options/CSP). In that case, use Open, or host the PDF on a service that allows embedding.
-      </p>
+      </p> */}
     </div>
   );
 };
