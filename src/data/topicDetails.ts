@@ -52,6 +52,488 @@ export interface Topic {
 
 
 export const topicDetails: Record<string, Topic> = {
+    "Assembly-Language-Programming": {
+        title: "Assembly Language Programming",
+        category: "Computer Science",
+        description:
+            "Study low-level programming using assembly language (8085/8086/ARM variants). Learn machine architecture, registers, addressing modes, common instructions, and write programs that manipulate memory and I/O directly.",
+        icon: Calculator,
+        content:
+            "Assembly language programming teaches how CPU, registers, flags, memory and I/O interact. Students learn data movement, arithmetic/logic operations, branching, subroutines, stack operations, interrupts and simple device control. Typical platforms covered: Intel 8085/8086 family and basic ARM/AVR concepts for embedded exercises.",
+        sections: {
+            practicals: {
+                title: "Practicals",
+                subtopics: [
+                    { key: "p1", title: "Practical 1", description: "Basic memory operations (store, exchange, complement, pack/unpack)." },
+                    { key: "p2", title: "Practical 2", description: "Simple arithmetic and register operations in 8085." },
+                    { key: "p3", title: "Practical 3", description: "BCD packing/unpacking and complement operations." },
+                    { key: "p4", title: "Practical 4", description: "Shift operations & flag manipulation." },
+                    { key: "p5", title: "Practical 5", description: "Sum of series, multiplication, division of memory data." },
+                    { key: "p6", title: "Practical 6", description: "Sorting & searching in memory." },
+                    { key: "p7", title: "Practical 7", description: "List operations – even, odd, factorial, Fibonacci." },
+                    { key: "p8", title: "Practical 8", description: "String operations – insert/delete, count, modify." },
+                    { key: "p9", title: "Practical 9", description: "RAM testing, nibbles, descending sort, square root." },
+                    { key: "p10", title: "Practical 10", description: "BCD addition, subtraction, multiplication." },
+
+                    {
+                        key: "practical-1",
+                        title: "Basic Register & Memory Operations",
+                        description:
+                            "Move data between registers and memory, store and load immediate values, and use STA / LDA (8085) or MOV / LEA (8086).",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "list",
+                                ordered: true,
+                                listType: "1",
+                                items: [
+                                    "Store immediate value 32H at memory location 4000H.",
+                                    "Exchange contents of memory locations 2000H and 4000H.",
+                                    "Copy a block of 10 bytes from 2200H to 2300H."
+                                ]
+                            },
+                            {
+                                type: "code",
+                                language: "asm",
+                                code:
+                                    `; 8085 - Store 32H at 4000H
+MVI A, 32H
+LXI H, 4000H
+MOV M, A
+`
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-2",
+                        title: "Add two 16-bit numbers (stored in memory)",
+                        description:
+                            "Add two 16-bit numbers located in consecutive memory locations and store 16-bit result with proper carry handling.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "code",
+                                language: "asm",
+                                code:
+                                    `; 8085 - Add two 16-bit numbers at 2200H (low) and 2202H (high)
+LDA 2200H    ; load low byte of first number into A
+MOV B, A
+LDA 2201H    ; load high byte into A (if stored that way)
+MOV C, A
+LDA 2202H    ; low byte of second number
+ADD B        ; add low bytes
+MOV D, A     ; store low result in D
+LDA 2203H    ; high byte of second number
+ADC C        ; add high bytes with carry
+MOV E, A     ; high result
+; store result at 2300H (low) and 2301H (high)
+`
+                            },
+                            {
+                                type: "text",
+                                content:
+                                    "Tip: For 8085, do the low-byte add first (ADD), then use ADC (add with carry) for the high-byte to propagate carry correctly."
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-3",
+                        title: "Find largest number in a block",
+                        description:
+                            "Traverse an array whose length is stored at memory location 2200H and find the maximum 8-bit unsigned number; store result at 2300H.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "code",
+                                language: "asm",
+                                code:
+                                    `; 8085 - Find max in block (length at 2200H, data starts 2201H)
+LXI H, 2201H
+MOV C, M      ; load first element as current max into C
+INX H
+LDA 2200H     ; length
+MOV B, A      ; counter in B
+DCX B         ; adjust if needed
+; loop to compare and update max...
+`
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-4",
+                        title: "String operations (insert, reverse)",
+                        description:
+                            "Insert a 4-character string into an array at a given index; reverse a string in-place.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "list",
+                                ordered: true,
+                                listType: "1",
+                                items: [
+                                    "Move/shift characters to make space and insert new string.",
+                                    "Reverse string using two-pointer approach (swap ends)."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-5",
+                        title: "I/O and simple device control",
+                        description:
+                            "Use IN/OUT instructions (or memory-mapped I/O) to read a port and light LEDs or display status.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "text",
+                                content:
+                                    "Simulate reading a status byte from input port 00H and output bitwise-mapped LED control on port 01H."
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-6",
+                        title: "Subroutines, Stack & CALL/RET",
+                        description:
+                            "Write modular code using subroutines that take parameters via registers or memory; use stack to store return address and local values.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "code",
+                                language: "asm",
+                                code:
+                                    `; 8085 - Example subroutine call
+CALL SUB1
+; ...
+SUB1:
+  PUSH PSW
+  ; do work
+  POP PSW
+  RET
+`
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-7",
+                        title: "Convert Binary to BCD and display",
+                        description:
+                            "Implement Double Dabble or repeated subtraction to convert an 8-bit binary number to BCD for seven-seg display.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "text",
+                                content:
+                                    "This exercise practices bitwise ops and repeated shifts; useful for embedded display tasks."
+                            }
+                        ]
+                    },
+                    {
+                        key: "practical-8",
+                        title: "Interrupt handling (conceptual / simulated)",
+                        description:
+                            "Study hardware interrupts, vectored interrupts (8085), and write ISR skeletons in simulator.",
+                        pdfUrl: "",
+                        contentBlocks: [
+                            {
+                                type: "text",
+                                content:
+                                    "If your environment doesn't support real interrupts, simulate by calling ISR routines from main loop to test behavior."
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            notes: {
+                title: "Notes & Reference",
+                subtopics: [
+                    {
+                        key: "syllabus",
+                        title: "SYLLABUS (UNIT I & UNIT II)",
+                        contentBlocks: [
+                            // ---------------- UNIT I ----------------
+                            { type: "header", content: "UNIT I: Memory, Register & Basic Assembly Operations" },
+
+                            { type: "subheader", content: "1) Memory Location Operations" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Store the data byte 32H into memory location 4000H.",
+                                    "Exchange contents of memory locations 2000H and 4000H."
+                                ]
+                            },
+
+                            { type: "subheader", content: "2) Simple Assembly Programs" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Store 16-bit result at 4004H (LSB) and 4005H (MSB).",
+                                    "Find 1’s complement of number at 4400H and store at 4300H.",
+                                    "Find 2’s complement of number at 4200H and store at 4300H."
+                                ]
+                            },
+
+                            { type: "subheader", content: "3) Packing and Unpacking BCD" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Pack two unpacked BCD digits (4200H & 4201H) and store at 4300H.",
+                                    "Unpack BCD number at 4200H → store digits at 4300H & 4301H."
+                                ]
+                            },
+
+                            { type: "subheader", content: "4) Register Operations" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Shift 8-bit data in register C right by 4 bits.",
+                                    "Shift 16-bit data in HL left by 1 bit.",
+                                    "Perform flag register manipulation.",
+                                    "Count number of 1's in register D → store count in B."
+                                ]
+                            },
+
+                            { type: "subheader", content: "5) Multiple Memory Location Problems" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Sum of series (length at 4200H, data from 4201H): store 8-bit or 16-bit result.",
+                                    "Multiply two 8-bit numbers (2200H & 2201H) → result at 2300H–2301H.",
+                                    "Divide 16-bit number (2200H–2201H) by 8-bit (2202H) → quotient at 2300H–2301H & remainder at 2302H–2303H.",
+                                    "Find largest number in list (length at 4200H, list at 4201H) → store at 4300H."
+                                ]
+                            },
+
+                            // ---------------- UNIT II ----------------
+                            { type: "header", content: "UNIT II: Array, String, BCD & Advanced Assembly Operations" },
+
+                            { type: "subheader", content: "1) Calculations on Memory Locations" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Sort 10 numbers from 2200H in ascending order.",
+                                    "Sum of even numbers → store at 2300H.",
+                                    "Sum of odd numbers → store at 2300H–2301H.",
+                                    "Search for byte in 50-number list starting at 2000H and store address at 2200H–2201H (00,00 if not found)."
+                                ]
+                            },
+
+                            { type: "subheader", content: "2) Assembly Programs Using Memory" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Separate even numbers from 50 numbers at 2200H → store at 2300H.",
+                                    "Generate Fibonacci series.",
+                                    "Calculate factorial (0–8).",
+                                    "Count odd numbers from 50 numbers → store count at 2300H."
+                                ]
+                            },
+
+                            { type: "subheader", content: "3) String Operations" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Insert 4-character string at 10th location of 50-byte array.",
+                                    "Delete 4 characters from 10th location of array.",
+                                    "Multiply two 8-bit numbers → LSB at 2300H & MSB at 2301H."
+                                ]
+                            },
+
+                            { type: "subheader", content: "4) Memory Calculations" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Test RAM from 40FFH to 40FFH (write 1 → read, write 0 → read; error → write 01H at port 10).",
+                                    "Sort 8-bit numbers in descending order.",
+                                    "Find square root of 8-bit number.",
+                                    "Split HEX data into two nibbles and store."
+                                ]
+                            },
+
+                            { type: "subheader", content: "5) BCD Operations" },
+                            {
+                                type: "list",
+                                items: [
+                                    "Add two 4-digit BCD numbers in HL & DE and store at 2300H–2301H.",
+                                    "Subtract BCD in E from D.",
+                                    "Multiply two BCD numbers."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        key: "notes-architecture",
+                        title: "CPU Architecture & Data Path",
+                        description:
+                            "Registers, ALU, Flags, Program Counter, Stack Pointer, Memory addressing, Endianness, and timing basics.",
+                        contentBlocks: [
+                            {
+                                type: "table",
+                                caption: "Common 8085 Registers",
+                                headers: ["Register", "Size", "Use"],
+                                rows: [
+                                    ["A (Accumulator)", "8-bit", "Arithmetic / logic / I/O"],
+                                    ["B, C, D, E, H, L", "8-bit", "General purpose / pairable"],
+                                    ["SP", "16-bit", "Stack pointer"],
+                                    ["PC", "16-bit", "Program counter"]
+                                ]
+                            },
+                            {
+                                type: "list",
+                                ordered: false,
+                                bulletStyle: "disc",
+                                items: [
+                                    "Addressing modes: Immediate, Register, Direct (memory), Register indirect.",
+                                    "Flags: Sign, Zero, Auxiliary Carry, Parity, Carry — their role in branching and arithmetic."
+                                ]
+                            }
+                        ],
+                        pdfUrl: ""
+                    },
+                    {
+                        key: "notes-instructions",
+                        title: "Instruction Set (Selected)",
+                        description: "Data-movement, arithmetic, logical, branching, stack and machine control instructions.",
+                        contentBlocks: [
+                            {
+                                type: "table",
+                                headers: ["Category", "Example Instructions", "Notes"],
+                                rows: [
+                                    ["Data transfer", "MOV, MVI, LXI, LDA, STA", "Load/store between regs and memory"],
+                                    ["Arithmetic", "ADD, ADC, SUB, SBB, INR, DCR, INX, DCX", "Byte and word arithmetic"],
+                                    ["Logical", "ANA, ORA, XRA, CMA, RLC, RRC", "AND/OR/XOR/rotate operations"],
+                                    ["Branching", "JMP, JZ, JNZ, JC, JNC, CALL, RET", "Conditional and unconditional jumps"],
+                                    ["Stack/I/O", "PUSH, POP, IN, OUT, EI, DI", "Stack ops and port I/O"]
+                                ]
+                            }
+                        ],
+                        pdfUrl: ""
+                    },
+                    {
+                        key: "notes-addressing",
+                        title: "Addressing Modes & Examples",
+                        contentBlocks: [
+                            {
+                                type: "list",
+                                ordered: true,
+                                listType: "1",
+                                items: [
+                                    "Immediate: MVI A, 0x32",
+                                    "Register: MOV B, C",
+                                    "Direct: LDA 0x2200",
+                                    "Register Indirect: MOV A, M  ; where HL points to memory"
+                                ]
+                            }
+                        ],
+                        pdfUrl: ""
+                    },
+                    {
+                        key: "notes-best-practices",
+                        title: "Debugging & Best Practices",
+                        contentBlocks: [
+                            {
+                                type: "list",
+                                ordered: false,
+                                bulletStyle: "circle",
+                                items: [
+                                    "Comment every instruction block and maintain clear memory maps.",
+                                    "Test small subroutines independently before integrating.",
+                                    "Use registers consistently for parameters (document convention).",
+                                    "Track and preserve flags only when necessary; use PUSH/POP when changing critical registers."
+                                ]
+                            }
+                        ],
+                        pdfUrl: ""
+                    }
+                ]
+            },
+
+            importantQuestions: {
+                title: "Important Questions",
+                subtopics: [
+                    {
+                        key: "iq-1",
+                        title: "Short answer & theory",
+                        description: "Core short-answer questions frequently asked in exams.",
+                        contentBlocks: [
+                            {
+                                type: "list",
+                                ordered: true,
+                                items: [
+                                    "Explain addressing modes with examples.",
+                                    "Describe the role of the stack pointer and program counter.",
+                                    "What is the difference between JMP and CALL?",
+                                    "Explain how ADC works and why it's required for multi-byte addition."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        key: "iq-2",
+                        title: "Long answer & programming",
+                        description: "Typical long questions and program-writing tasks.",
+                        contentBlocks: [
+                            {
+                                type: "list",
+                                ordered: true,
+                                items: [
+                                    "Write an 8085 program to sort a block of 10 numbers in ascending order.",
+                                    "Write program to multiply two 8-bit numbers (result 16-bit) using repeated addition.",
+                                    "Design an assembly routine to convert binary to BCD and display on ports."
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            ppts: {
+                title: "PPTs / Lecture Slides",
+                subtopics: [
+                    {
+                        key: "ppt-1",
+                        title: "Intro to Assembly & 8085",
+                        description: "Slides covering architecture, registers, flags, and first programs.",
+                        pdfUrl: ""
+                    },
+                    {
+                        key: "ppt-2",
+                        title: "Arithmetic & Logical Instructions",
+                        description: "Slide deck with worked examples (add/subtract, logical ops, shifts).",
+                        pdfUrl: ""
+                    },
+                    {
+                        key: "ppt-3",
+                        title: "Addressing Modes & Memory",
+                        description: "Diagrams of memory layout, addressing examples and exercises.",
+                        pdfUrl: ""
+                    }
+                ]
+            },
+
+            previousYear: {
+                title: "Previous Year Questions / Sample Papers",
+                subtopics: [
+                    {
+                        key: "pyq-1",
+                        title: "Sample Paper - Year ",
+                        description:
+                            "Full paper style: short answers, program questions, and debugging tasks. (Use as mock test.)",
+                        pdfUrl: ""
+                    },
+                    {
+                        key: "pyq-2",
+                        title: "Model Answers & Marking Scheme",
+                        description:
+                            "Model solutions for common programming questions and marking tips for instructors.",
+                        pdfUrl: ""
+                    }
+                ]
+            }
+        }
+    },
+
     "CSD": {
         title: "Combinational and Sequential Design",
         category: "Technology",
@@ -387,7 +869,7 @@ export const topicDetails: Record<string, Topic> = {
                                             ordered: true,
                                             listType: "a"
                                         },
-                                        
+
                                     ],
                                     ordered: true,
                                     listType: "1"
@@ -426,7 +908,7 @@ export const topicDetails: Record<string, Topic> = {
                                             ordered: true,
                                             listType: "i"
                                         },
-                                        
+
                                     ],
                                     ordered: true,
                                     listType: "1"
@@ -557,54 +1039,55 @@ export const topicDetails: Record<string, Topic> = {
 import time
 
 # Define GPIO pins connected to D0–D7
-led_pins =[2, 3, 4, 17, 27, 22, 10, 9]
+led_pins = [2, 3, 4, 17, 27, 22, 10, 9]
 
 GPIO.setmode(GPIO.BCM)
 
-# Setup all pins as output
+# Setup all pins as output and turn them off
 for pin in led_pins:
-                                            GPIO.setup(pin, GPIO.OUT)
+    GPIO.setup(pin, GPIO.OUT)
     GPIO.output(pin, GPIO.LOW)
 
 # Basic patterns
 def all_on():
-                                                for pin in led_pins:
-                                                GPIO.output(pin, GPIO.HIGH)
+    for pin in led_pins:
+        GPIO.output(pin, GPIO.HIGH)
 
 def all_off():
-                                                for pin in led_pins:
-                                                GPIO.output(pin, GPIO.LOW)
+    for pin in led_pins:
+        GPIO.output(pin, GPIO.LOW)
 
-def blink_all(times = 3, delay = 0.5):
-                                                for _ in range(times):
-                                                all_on()
+def blink_all(times=3, delay=0.5):
+    for _ in range(times):
+        all_on()
         time.sleep(delay)
         all_off()
         time.sleep(delay)
 
-def chasing(delay = 0.1):
+def chasing(delay=0.1):
     for pin in led_pins:
-                                    GPIO.output(pin, GPIO.HIGH)
+        GPIO.output(pin, GPIO.HIGH)
         time.sleep(delay)
         GPIO.output(pin, GPIO.LOW)
 
-def ping_pong(delay = 0.1):
-                                        for pin in led_pins + led_pins[:: -1]:
-                            GPIO.output(pin, GPIO.HIGH)
+def ping_pong(delay=0.1):
+    for pin in led_pins + led_pins[::-1]:
+        GPIO.output(pin, GPIO.HIGH)
         time.sleep(delay)
         GPIO.output(pin, GPIO.LOW)
 
 # Run test patterns
 try:
     while True:
-                            blink_all()
+        blink_all()
         chasing()
         ping_pong()
 except KeyboardInterrupt:
-                                print("Exiting...")
+    print("Exiting...")
 finally:
-                                all_off()
+    all_off()
     GPIO.cleanup()
+
                                 `
                             }
                         ],
@@ -618,7 +1101,7 @@ finally:
                         description: "Learn how to display time using a 4-digit 7-segment display and Raspberry Pi.",
                         table: [
 
-                            ["S.No", "Rsp Pi GPIO number", "Rsp Pi PIN number", "7-Segment name"],
+                            ["S.No", "Rsp Pi GPIO number", "Rsp Pi PIN number", "7-Segment Display"],
                             ["1", "GPIO 26", "PIN 37", "Segment a"],
                             ["2", "GPIO 19", "PIN 35", "Segment b"],
                             ["3", "GPIO 13", "PIN 33", "Segment c"],
@@ -635,101 +1118,96 @@ finally:
                         ],
                         pdfUrl: "https://drive.google.com/file/d/1eFCWgNZ61CONvCYLy2x3nxwM4LJDAOsF/view?usp=sharing",
                         code: `import RPi.GPIO as GPIO
-import time, datetime
-now = datetime.datetime.now()
+import time
+import datetime
+
 GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
- #GPIO ports for the 7seg pins
-segment8 =  (26, 19, 13, 6, 5, 11, 9, 10)
+
+# GPIO ports for the 7-segment pins
+segment8 = (26, 19, 13, 6, 5, 11, 9, 10)
 for segment in segment8:
-                            GPIO.setup(segment, GPIO.OUT)
+    GPIO.setup(segment, GPIO.OUT)
     GPIO.output(segment, 0)
-    #Digit 1(Leftmost)
-    GPIO.setup(7, GPIO.OUT)
-    GPIO.output(7, 0) #Off initially
-    #Digit 2 
-    GPIO.setup(8, GPIO.OUT)
-    GPIO.output(8, 0) #Off initially
-    #Digit 3 
-    GPIO.setup(25, GPIO.OUT)
-    GPIO.output(25, 0) #Off initially
-    #Digit 4(Rightmost)
-    GPIO.setup(24, GPIO.OUT)
-    GPIO.output(24, 0) #Off initially
 
+# Digit pins
+digits = [7, 8, 25, 24]  # Leftmost to rightmost
+for digit in digits:
+    GPIO.setup(digit, GPIO.OUT)
+    GPIO.output(digit, 0)
+
+# Segment patterns for numbers 0-9
 null  = [1, 1, 1, 1, 1, 1, 1]
-zero  =[0, 0, 0, 0, 0, 0, 1]
-one   =[1, 0, 0, 1, 1, 1, 1]
-two   =[0, 0, 1, 0, 0, 1, 0]
-three =[0, 0, 0, 0, 1, 1, 0]
-four  =[1, 0, 0, 1, 1, 0, 0]
-five  =[0, 1, 0, 0, 1, 0, 0]
-six   =[0, 1, 0, 0, 0, 0, 0]
-seven =[0, 0, 0, 1, 1, 1, 1]
-eight =[0, 0, 0, 0, 0, 0, 0]
-nine  =[0, 0, 0, 0, 1, 0, 0]
+zero  = [0, 0, 0, 0, 0, 0, 1]
+one   = [1, 0, 0, 1, 1, 1, 1]
+two   = [0, 0, 1, 0, 0, 1, 0]
+three = [0, 0, 0, 0, 1, 1, 0]
+four  = [1, 0, 0, 1, 1, 0, 0]
+five  = [0, 1, 0, 0, 1, 0, 0]
+six   = [0, 1, 0, 0, 0, 0, 0]
+seven = [0, 0, 0, 1, 1, 1, 1]
+eight = [0, 0, 0, 0, 0, 0, 0]
+nine  = [0, 0, 0, 0, 1, 0, 0]
 
-def print_segment(charector):
-                                if charector == 1:
-        for i in range(7):
-                GPIO.output(segment8[i], one[i])
-    if charector == 2:
-                for i in range(7):
-                GPIO.output(segment8[i], two[i])
-    if charector == 3:
-                for i in range(7):
-                GPIO.output(segment8[i], three[i])
-    if charector == 4:
-                for i in range(7):
-                GPIO.output(segment8[i], four[i])
-    if charector == 5:
-                for i in range(7):
-                GPIO.output(segment8[i], five[i])
-    if charector == 6:
-                for i in range(7):
-                GPIO.output(segment8[i], six[i])
-    if charector == 7:
-                for i in range(7):
-                GPIO.output(segment8[i], seven[i])
-    if charector == 8:
-                for i in range(7):
-                GPIO.output(segment8[i], eight[i])
-    if charector == 9:
-                for i in range(7):
-                GPIO.output(segment8[i], nine[i])
-    if charector == 0:
-                for i in range(7):
-                GPIO.output(segment8[i], zero[i])        
-    return;
-                while 1:
-                now = datetime.datetime.now()
-    hour = now.hour
-    minute = now.minute
-    h1 = hour//10
-    h2 = hour % 10
-    m1 = minute //10
-    m2 = minute % 10
-    print(h1, h2, m1, m2)
-    delay_time = 0.001 #delay to create virtual effect
-    GPIO.output(7, 1) #Turn on Digit One
-    print_segment(h1) #Print h1 on segment
-    time.sleep(delay_time)
-    GPIO.output(7, 0) #Turn off Digit One
-    GPIO.output(8, 1) #Turn on Digit One
-    print_segment(h2) #Print h1 on segment
-    GPIO.output(10, 1) #Display point On
-    time.sleep(delay_time)
-    GPIO.output(10, 0) #Display point Off
-    GPIO.output(8, 0) #Turn off Digit One
-    GPIO.output(25, 1) #Turn on Digit One
-    print_segment(m1) #Print h1 on segment
-    time.sleep(delay_time)
-    GPIO.output(25, 0) #Turn off Digit One
-    GPIO.output(24, 1) #Turn on Digit One
-    print_segment(m2) #Print h1 on segment
-    time.sleep(delay_time)
-    GPIO.output(24, 0) #Turn off Digit One
-    #time.sleep(1)`,
+# Function to display a number on the 7-segment
+def print_segment(character):
+    mapping = {
+        0: zero, 1: one, 2: two, 3: three, 4: four,
+        5: five, 6: six, 7: seven, 8: eight, 9: nine
+    }
+    segments = mapping.get(character, null)
+    for i in range(7):
+        GPIO.output(segment8[i], segments[i])
+
+# Main loop to display time
+try:
+    while True:
+        now = datetime.datetime.now()
+        hour = now.hour
+        minute = now.minute
+
+        # Break hours and minutes into digits
+        h1, h2 = divmod(hour, 10)
+        m1, m2 = divmod(minute, 10)
+
+        delay_time = 0.001  # short delay to create virtual multiplexing effect
+
+        # Display Digit 1 (h1)
+        GPIO.output(digits[0], 1)
+        print_segment(h1)
+        time.sleep(delay_time)
+        GPIO.output(digits[0], 0)
+
+        # Display Digit 2 (h2) with decimal point
+        GPIO.output(digits[1], 1)
+        print_segment(h2)
+        GPIO.output(segment8[7], 1)  # decimal point ON
+        time.sleep(delay_time)
+        GPIO.output(segment8[7], 0)  # decimal point OFF
+        GPIO.output(digits[1], 0)
+
+        # Display Digit 3 (m1)
+        GPIO.output(digits[2], 1)
+        print_segment(m1)
+        time.sleep(delay_time)
+        GPIO.output(digits[2], 0)
+
+        # Display Digit 4 (m2)
+        GPIO.output(digits[3], 1)
+        print_segment(m2)
+        time.sleep(delay_time)
+        GPIO.output(digits[3], 0)
+
+except KeyboardInterrupt:
+    print("Exiting...")
+
+finally:
+    for segment in segment8:
+        GPIO.output(segment, 0)
+    for digit in digits:
+        GPIO.output(digit, 0)
+    GPIO.cleanup()
+`,
                         extra: "Author: Pritee"
                     },
                     {
@@ -739,7 +1217,7 @@ def print_segment(charector):
                         table: [
 
 
-                            ["S.No", "Rsp Pi GPIO number", "Rsp Pi PIN number", "board name"],
+                            ["S.No", "Rsp Pi GPIO number", "Rsp Pi PIN number", "LED board"],
                             ["1", "GPIO 2", "PIN 3", "D0 (1)"],
                             ["2", "GPIO 3", "PIN 5", "D1 (2)"],
                             ["3", "GPIO 4", "PIN 7", "D2 (3)"],
@@ -760,60 +1238,62 @@ import RPi.GPIO as GPIO
 
 # Update with your 8 GPIO pins
 LED_PINS = {
-                    "led1": 2,
-                    "led2": 3,
-                    "led3": 4,
-                    "led4": 17,
-                    "led5": 27,
-                    "led6": 22,
-                    "led7": 10,
-                    "led8": 9
-                }
+    "led1": 2,
+    "led2": 3,
+    "led3": 4,
+    "led4": 17,
+    "led5": 27,
+    "led6": 22,
+    "led7": 10,
+    "led8": 9
+}
 
 # Setup GPIO
 GPIO.setmode(GPIO.BCM)
+GPIO.setwarnings(False)
 for pin in LED_PINS.values():
-                GPIO.setup(pin, GPIO.OUT)
+    GPIO.setup(pin, GPIO.OUT)
     GPIO.output(pin, GPIO.LOW)
 
 app = Flask(__name__)
 
-@app.route("/whatsapp", methods = ["POST"])
+@app.route("/whatsapp", methods=["POST"])
 def whatsapp():
-msg = request.form.get('Body').lower().strip()
-response = MessagingResponse()
+    msg = request.form.get('Body', '').lower().strip()
+    response = MessagingResponse()
 
-if "on" in msg or "off" in msg:
-found = False
-for led, pin in LED_PINS.items():
-    if led in msg:
-        state = GPIO.HIGH if "on" in msg else GPIO.LOW
-GPIO.output(pin, state)
-response.message(f"{led.upper()} turned {'ON' if state else 'OFF'}")
-found = True
-break
-if not found:
-    if "all on" in msg:
-        for pin in LED_PINS.values():
-            GPIO.output(pin, GPIO.HIGH)
-response.message("All LEDs turned ON")
+    if "on" in msg or "off" in msg:
+        found = False
+        for led, pin in LED_PINS.items():
+            if led in msg:
+                state = GPIO.HIGH if "on" in msg else GPIO.LOW
+                GPIO.output(pin, state)
+                response.message(f"{led.upper()} turned {'ON' if state else 'OFF'}")
+                found = True
+                break
+
+        if not found:
+            if "all on" in msg:
+                for pin in LED_PINS.values():
+                    GPIO.output(pin, GPIO.HIGH)
+                response.message("All LEDs turned ON")
             elif "all off" in msg:
-for pin in LED_PINS.values():
-    GPIO.output(pin, GPIO.LOW)
-response.message("All LEDs turned OFF")
+                for pin in LED_PINS.values():
+                    GPIO.output(pin, GPIO.LOW)
+                response.message("All LEDs turned OFF")
             else:
-response.message("Invalid LED command.")
+                response.message("Invalid LED command.")
     else:
-response.message("Try: led1 on, led3 off, all on, all off")
+        response.message("Try: led1 on, led3 off, all on, all off")
 
-return str(response)
+    return str(response)
 
-@app.route("/") 
+@app.route("/")
 def home():
-return "Welcome to the LED control app."
+    return "Welcome to the LED control app."
 
 if __name__ == "__main__":
-    app.run(host = "0.0.0.0", port = 5000)
+    app.run(host="0.0.0.0", port=5000)
 
         `,
                         extra: "Author: Pritee"
@@ -893,7 +1373,7 @@ GPIO.cleanup()
                         table: [
 
 
-                            ["S.No", "Rsp Pi GPIO number", "Rsp Pi PIN number", "board name"],
+                            ["S.No", "Rsp Pi GPIO number", "Rsp Pi PIN number", "LED board"],
                             ["1", "GPIO 2", "PIN 3", "D0 (1)"],
                             ["2", "GPIO 3", "PIN 5", "D1 (2)"],
                             ["3", "GPIO 4", "PIN 7", "D2 (3)"],
@@ -932,23 +1412,22 @@ LED_PINS = {
 # Set all as output & OFF
 for pin in LED_PINS.values():
     GPIO.setup(pin, GPIO.OUT)
-GPIO.output(pin, GPIO.LOW)
+    GPIO.output(pin, GPIO.LOW)
 
 @app.route("/")
 def index():
-return render_template("index.html", devices = LED_PINS)
+    return render_template("index.html", devices=LED_PINS)
 
 @app.route("/<device>/<action>")
 def control(device, action):
-pin = LED_PINS.get(device)
-if pin:
-    GPIO.output(pin, GPIO.HIGH if action == "on" else GPIO.LOW)
-return f"{device} turned {action}!"
-return "Invalid device!"
+    pin = LED_PINS.get(device)
+    if pin:
+        GPIO.output(pin, GPIO.HIGH if action == "on" else GPIO.LOW)
+        return f"{device} turned {action.upper()}!"
+    return "Invalid device!"
 
 if __name__ == "__main__":
-    app.run(host = "0.0.0.0", port = 5000)
-
+    app.run(host="0.0.0.0", port=5000)
 
 
 #HTML Page(templates / index.html):

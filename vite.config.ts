@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   optimizeDeps: {
-    exclude: ['lucide-react'],
+    // Removed lucide-react exclusion to fix loading issues
   },
   build: {
     outDir: 'build'

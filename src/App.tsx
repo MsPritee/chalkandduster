@@ -9,6 +9,11 @@ import Subscribe from './pages/Subscribe';
 import NotesPage from './pages/NotesPage';
 import TopicPage from './pages/TopicPage';
 import Quiz from './pages/Quiz';
+import ExamList from './pages/ExamList';
+import Exam from './pages/Exam';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
+import AdminSetup from './pages/AdminSetup';
 
 function App() {
   return (
@@ -22,6 +27,11 @@ function App() {
             <Route path="/notes" element={<NotesPage />} />
             <Route path="/notes/:topic" element={<TopicPage />} />
             <Route path="/quiz" element={<Quiz />} />
+            <Route path="/exam" element={<ExamList />} />
+            <Route path="/exam/:examId" element={<Exam />} />
+            <Route path="/admin/setup" element={<AdminSetup />} />
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/subscribe" element={<Subscribe />} />
           </Routes>
