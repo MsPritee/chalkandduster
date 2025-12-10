@@ -1,0 +1,137 @@
+[
+  // Computer Science Students - FY
+  {
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@student.edu",
+    "role": "student",
+    "departmentId": "dept_1",
+    "batchId": "batch_1",
+    "enrolledCourses": ["course_1", "course_3"],
+    "program": "B.Sc IT",
+    "year": "FY",
+    "division": "A", 
+    "rollNumber": "2021001",
+    "medium": "English",
+    "specialization": "",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  {
+    "name": "Vihaan Gupta",
+    "email": "vihaan.gupta@student.edu",
+    "role": "student",
+    "departmentId": "dept_1", 
+    "batchId": "batch_1",
+    "enrolledCourses": ["course_1"],
+    "program": "B.Sc CS",
+    "year": "FY",
+    "division": "A",
+    "rollNumber": "2021002", 
+    "medium": "English",
+    "specialization": "",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  {
+    "name": "Ishaan Singh",
+    "email": "ishaan.singh@student.edu",
+    "role": "student",
+    "departmentId": "dept_1",
+    "batchId": "batch_1", 
+    "enrolledCourses": ["course_2", "course_3"],
+    "program": "B.Sc IT",
+    "year": "FY",
+    "division": "B",
+    "rollNumber": "2021003",
+    "medium": "English", 
+    "specialization": "",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  
+  // Computer Science Students - SY
+  {
+    "name": "Arjun Patel",
+    "email": "arjun.patel@student.edu",
+    "role": "student",
+    "departmentId": "dept_1",
+    "batchId": "batch_2",
+    "enrolledCourses": ["course_1", "course_2"],
+    "program": "B.Sc IT", 
+    "year": "SY",
+    "division": "A",
+    "rollNumber": "2022001",
+    "medium": "English",
+    "specialization": "Web Development",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  {
+    "name": "Saanvi Reddy",
+    "email": "saanvi.reddy@student.edu", 
+    "role": "student",
+    "departmentId": "dept_1",
+    "batchId": "batch_2",
+    "enrolledCourses": ["course_3"],
+    "program": "B.Sc CS",
+    "year": "SY", 
+    "division": "B",
+    "rollNumber": "2022002",
+    "medium": "English",
+    "specialization": "Data Science",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  
+  // Commerce Students
+  {
+    "name": "Ananya Joshi",
+    "email": "ananya.joshi@student.edu",
+    "role": "student", 
+    "departmentId": "dept_2",
+    "batchId": "batch_3",
+    "enrolledCourses": ["course_4", "course_5"],
+    "program": "B.Com",
+    "year": "FY",
+    "division": "A", 
+    "rollNumber": "2023001",
+    "medium": "English",
+    "specialization": "Finance",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  {
+    "name": "Riya Mehta",
+    "email": "riya.mehta@student.edu",
+    "role": "student",
+    "departmentId": "dept_2", 
+    "batchId": "batch_3",
+    "enrolledCourses": ["course_4"],
+    "program": "BMS",
+    "year": "FY",
+    "division": "B",
+    "rollNumber": "2023002", 
+    "medium": "English",
+    "specialization": "Marketing",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  },
+  
+  // Science Students
+  {
+    "name": "Kavya Nair",
+    "email": "kavya.nair@student.edu",
+    "role": "student",
+    "departmentId": "dept_3",
+    "batchId": "batch_1",
+    "enrolledCourses": [],
+    "program": "B.Sc", 
+    "year": "FY",
+    "division": "A",
+    "rollNumber": "2024001",
+    "medium": "English",
+    "specialization": "Chemistry",
+    "active": true,
+    "createdAt": "2024-07-01T00:00:00.000Z"
+  }
+]

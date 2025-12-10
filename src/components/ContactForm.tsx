@@ -32,11 +32,11 @@ export default function ContactForm() {
   // };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8">
-      <h3 className="text-2xl font-semibold mb-6">Get in Touch</h3>
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sm:p-8">
+      <h3 className="text-2xl font-semibold mb-6 text-gray-900 dark:text-gray-100">Get in Touch</h3>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Name
           </label>
           <input
@@ -46,13 +46,13 @@ export default function ContactForm() {
             value={formData.name}
             placeholder="Name"
             onChange={handleChange}
-            className="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+            className="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
         </div>
-        
+
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Email
           </label>
           <input
@@ -62,13 +62,13 @@ export default function ContactForm() {
             value={formData.email}
             placeholder="Email"
             onChange={handleChange}
-            className="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+            className="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
         </div>
-        
+
         <div>
-          <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             Message
           </label>
           <textarea
@@ -78,11 +78,11 @@ export default function ContactForm() {
             placeholder="Your message"
             onChange={handleChange}
             rows={4}
-            className="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+            className="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
             required
           />
         </div>
-        
+
         <button type="submit" className="btn btn-primary w-full flex items-center justify-center gap-2">
           <Send className="h-5 w-5" />
           Send Message

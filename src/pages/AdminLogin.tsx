@@ -119,6 +119,15 @@ const AdminLogin: React.FC = () => {
                 Back to Home
               </button>
             </div>
+
+            <div className="text-center mt-4">
+              <button
+                onClick={() => navigate('/admin/setup')}
+                className="text-indigo-600 hover:text-indigo-800 text-sm"
+              >
+                Don't have an account? Sign Up
+              </button>
+            </div>
           </div>
         </div>
       </div>

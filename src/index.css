@@ -4,11 +4,11 @@
 
 @layer base {
   body {
-    @apply text-gray-800 bg-gray-50;
+    @apply text-gray-800 dark:text-gray-100 bg-gray-50 dark:bg-gray-900;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold text-gray-900;
+    @apply font-semibold text-gray-900 dark:text-gray-100;
   }
   
   /* Ensure list styles are visible */
@@ -58,13 +58,13 @@
   .btn {
     @apply px-6 py-2.5 rounded-lg font-medium transition-colors duration-200;
   }
-  
+
   .btn-primary {
-    @apply bg-indigo-600 text-white hover:bg-indigo-700;
+    @apply bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600;
   }
-  
+
   .btn-secondary {
-    @apply bg-white text-indigo-600 border border-indigo-600 hover:bg-indigo-50;
+    @apply bg-white text-indigo-600 border border-indigo-600 hover:bg-indigo-50 dark:bg-gray-800 dark:text-indigo-400 dark:border-indigo-400 dark:hover:bg-gray-700;
   }
   
   .container-custom {

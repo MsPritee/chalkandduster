@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Clock, Calendar, Users, BookOpen } from 'lucide-react';
 import { db } from "../firebase.ts";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, getDocs, query, where } from "firebase/firestore";
 import Loader from '../components/Loader';
 
 const ExamList: React.FC = () => {
