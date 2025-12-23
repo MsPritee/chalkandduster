@@ -19,7 +19,10 @@ import {
   ChevronDown,
   Settings,
   HelpCircle,
-  X
+  X,
+  Menu,
+  PanelLeftOpen,
+  PanelLeftClose
 } from 'lucide-react';
 import { db } from "../firebase.ts";
 import {
@@ -36,13 +39,22 @@ import {
 import { Course, Material, Assignment, Submission, Announcement, Attendance, Exam, ExamAttempt } from '../types/entities';
 import { StudentUser } from '../types/user';
 import Loader from '../components/Loader';
+import DashboardNav from '../components/DashboardNav';
+import { useTabState } from '../hooks/useTabState';
+import EmptyState from '../components/EmptyState';
+import SkeletonLoader from '../components/SkeletonLoader';
+import Modal from '../components/Modal';
+import Button from '../components/Button';
 
 type TabType = 'courses' | 'materials' | 'assignments' | 'exams' | 'attendance' | 'announcements' | 'progress';
 
 const StudentDashboard: React.FC = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<TabType>(() => {
-    return (localStorage.getItem('studentActiveTab') as TabType) || 'courses';
+  const [activeTab, setActiveTab] = useTabState<TabType>({
+    defaultTab: 'courses',
+    localStorageKey: 'studentActiveTab',
+    queryParamKey: 'tab',
+    validTabs: ['courses', 'materials', 'assignments', 'exams', 'attendance', 'announcements', 'progress'],
   });
   const [student, setStudent] = useState<StudentUser | null>(null);
   const [courses, setCourses] = useState<Course[]>([]);
@@ -69,11 +81,6 @@ const StudentDashboard: React.FC = () => {
     loadStudentData(studentData.id);
   }, [navigate]);
 
-  // Save active tab to localStorage
-  useEffect(() => {
-    localStorage.setItem('studentActiveTab', activeTab);
-  }, [activeTab]);
-
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -91,6 +98,7 @@ const StudentDashboard: React.FC = () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [profileDropdownOpen]);
+
 
   const loadStudentData = async (studentId: string) => {
     try {
@@ -143,13 +151,16 @@ const StudentDashboard: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
+    <div className="relative min-h-screen bg-gray-50 overflow-hidden">
+      <div className="pointer-events-none absolute -top-20 -left-32 h-80 w-80 bg-indigo-300/30 blur-3xl" />
+      <div className="pointer-events-none absolute top-40 -right-16 h-72 w-72 bg-blue-400/25 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-10 left-10 h-60 w-60 bg-purple-300/20 blur-3xl" />
       {/* Header */}
-      <div className="bg-gradient-to-r from-white via-blue-50 to-indigo-50 shadow-xl border-b-2 border-blue-200">
+      <div className="bg-white shadow-md border-b border-gray-200">
         <div className="container-custom">
           <div className="flex flex-col sm:flex-row justify-between items-center py-6 px-4">
             <div className="flex items-center gap-4 mb-4 sm:mb-0">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Student Dashboard</h1>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Student Dashboard</h1>
               {student && (
                 <span className="text-gray-700 font-medium">Welcome, {student.name}</span>
               )}
@@ -206,37 +217,26 @@ const StudentDashboard: React.FC = () => {
         </div>
       </div>
 
-      <div className="container-custom py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <div className="container-custom py-8 px-4 sm:px-6">
+        <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 relative">
           {/* Sidebar Navigation */}
-          <div className="w-full lg:w-72 flex-shrink-0">
-            <div className="bg-gradient-to-br from-white via-blue-50 to-indigo-50 rounded-2xl shadow-2xl p-6 border border-blue-100">
-              <h2 className="text-xl font-bold text-gray-900 mb-6 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Navigation</h2>
-              <nav className="space-y-3">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl text-left transition-all duration-300 ${
-                        activeTab === tab.id
-                          ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg transform scale-105'
-                          : 'text-gray-700 hover:bg-gradient-to-r hover:from-blue-100 hover:to-indigo-100 hover:shadow-md'
-                      }`}
-                    >
-                      <Icon className="h-6 w-6" />
-                      <span className="font-semibold">{tab.label}</span>
-                      {activeTab === tab.id && <ChevronRight className="h-5 w-5 ml-auto animate-pulse" />}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
+          <DashboardNav
+            tabs={tabs}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            title="Navigation"
+            theme={{
+              primary: 'from-blue-500 to-indigo-500',
+              secondary: 'from-blue-100 to-indigo-100',
+              hover: 'from-blue-100 to-indigo-100',
+              hoverSecondary: 'from-blue-50 to-indigo-50',
+            }}
+            localStorageKey="studentActiveTab"
+            queryParamKey="tab"
+          >
             {/* Course Selector */}
             {courses.length > 0 && (
-              <div className="bg-gradient-to-br from-white via-indigo-50 to-purple-50 rounded-2xl shadow-xl p-6 mt-6 border border-indigo-100">
+              <div className="bg-white rounded-2xl shadow-lg p-6 border border-gray-200">
                 <h3 className="text-lg font-bold text-gray-900 mb-4 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Select Course</h3>
                 <select
                   value={selectedCourse?.id || ''}
@@ -254,16 +254,16 @@ const StudentDashboard: React.FC = () => {
                 </select>
               </div>
             )}
-          </div>
+          </DashboardNav>
 
           {/* Main Content */}
           <div className="flex-1">
-            <div className="bg-gradient-to-br from-white via-gray-50 to-blue-50 rounded-2xl shadow-2xl p-8 border border-blue-100">
+            <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-4 sm:p-6 lg:p-8 border border-gray-200 transition-all duration-300 hover:shadow-xl pb-20 sm:pb-24">
               {selectedCourse ? (
                 <div>
-                  <div className="mb-8">
-                    <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">{selectedCourse.name}</h2>
-                    <p className="text-gray-700 mt-2 font-medium">{selectedCourse.description}</p>
+                  <div className="mb-6 sm:mb-8">
+                    <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent truncate" title={selectedCourse.name}>{selectedCourse.name}</h2>
+                    <p className="text-gray-700 mt-1 sm:mt-2 text-sm sm:text-base font-medium line-clamp-2">{selectedCourse.description}</p>
                   </div>
 
                   {/* Tab Content */}
@@ -276,7 +276,7 @@ const StudentDashboard: React.FC = () => {
                   {activeTab === 'progress' && <ProgressTab course={selectedCourse} studentId={student?.id || ''} />}
                 </div>
               ) : (
-                <div className="text-center py-16 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-2xl border-2 border-dashed border-blue-200">
+                <div className="text-center py-16 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
                   <div className="animate-bounce">
                     <BookOpen className="h-20 w-20 text-blue-400 mx-auto mb-6" />
                   </div>
@@ -291,22 +291,18 @@ const StudentDashboard: React.FC = () => {
 
       {/* Profile Details Modal */}
       {profileModalOpen && student && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white p-6 rounded-t-2xl flex items-center justify-between">
-              <h2 className="text-2xl font-bold flex items-center gap-3">
-                <User className="h-8 w-8" />
-                Student Profile Details
-              </h2>
-              <button
-                onClick={() => setProfileModalOpen(false)}
-                className="text-white hover:text-gray-200 transition-colors p-2 hover:bg-white/10 rounded-xl"
-              >
-                <X className="h-6 w-6" />
-              </button>
-            </div>
+        <Modal
+          isOpen={profileModalOpen}
+          onClose={() => setProfileModalOpen(false)}
+          title="Student Profile Details"
+          size="lg"
+          ariaLabel="Student profile details"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <User className="h-8 w-8 text-indigo-600" aria-hidden="true" />
+          </div>
 
-            <div className="p-8 space-y-6">
+          <div className="space-y-6">
               {/* Basic Information */}
               <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
                 <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
@@ -402,16 +398,16 @@ const StudentDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-gray-50 px-8 py-4 rounded-b-2xl flex justify-end">
-              <button
-                onClick={() => setProfileModalOpen(false)}
-                className="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-gray-600 hover:to-gray-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-              >
-                Close
-              </button>
-            </div>
+          <div className="flex justify-end pt-4 border-t border-gray-200">
+            <Button
+              onClick={() => setProfileModalOpen(false)}
+              variant="secondary"
+              size="md"
+            >
+              Close
+            </Button>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );
@@ -451,6 +447,7 @@ const CoursesTab: React.FC<{ course: Course }> = ({ course }) => {
 
 const MaterialsTab: React.FC<{ course: Course }> = ({ course }) => {
   const [materials, setMaterials] = useState<Material[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadMaterials();
@@ -475,38 +472,44 @@ const MaterialsTab: React.FC<{ course: Course }> = ({ course }) => {
       setMaterials(materialsData);
     } catch (error) {
       console.error("Error loading materials:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
-  return (
-    <div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Course Materials</h3>
+  if (loading) {
+    return <SkeletonLoader variant="list" count={3} />;
+  }
 
-      <div className="space-y-6">
+  return (
+    <div className="pb-4">
+      <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Course Materials</h3>
+
+      <div className="space-y-4 sm:space-y-5 lg:space-y-6">
         {materials.map((material) => (
-          <div key={material.id} className="bg-gradient-to-r from-white via-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
-            <div className="flex items-start gap-4">
-              <div className={`p-3 rounded-2xl ${
+          <div key={material.id} className="bg-gradient-to-r from-white via-blue-50 to-indigo-50 border border-blue-100 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className={`p-2 sm:p-3 rounded-2xl flex-shrink-0 ${
                 material.type === 'video' ? 'bg-red-100 text-red-600' :
                 material.type === 'file' ? 'bg-blue-100 text-blue-600' :
                 material.type === 'link' ? 'bg-green-100 text-green-600' :
                 'bg-purple-100 text-purple-600'
               }`}>
-                {material.type === 'video' && <Play className="h-6 w-6" />}
-                {material.type === 'file' && <FileText className="h-6 w-6" />}
-                {material.type === 'link' && <Eye className="h-6 w-6" />}
-                {material.type === 'note' && <FileText className="h-6 w-6" />}
+                {material.type === 'video' && <Play className="h-5 w-5 sm:h-6 sm:w-6" />}
+                {material.type === 'file' && <FileText className="h-5 w-5 sm:h-6 sm:w-6" />}
+                {material.type === 'link' && <Eye className="h-5 w-5 sm:h-6 sm:w-6" />}
+                {material.type === 'note' && <FileText className="h-5 w-5 sm:h-6 sm:w-6" />}
               </div>
-              <div className="flex-1">
-                <h4 className="font-bold text-gray-900 text-lg">{material.title}</h4>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-bold text-gray-900 text-base sm:text-lg truncate" title={material.title}>{material.title}</h4>
                 {material.description && (
-                  <p className="text-gray-700 text-sm mt-2 leading-relaxed">{material.description}</p>
+                  <p className="text-gray-700 text-xs sm:text-sm mt-1 sm:mt-2 leading-relaxed line-clamp-2">{material.description}</p>
                 )}
-                <p className="text-xs text-blue-600 font-medium mt-3 bg-blue-100 px-3 py-1 rounded-full inline-block">
+                <p className="text-xs text-blue-600 font-medium mt-2 sm:mt-3 bg-blue-100 px-2 sm:px-3 py-1 rounded-full inline-block">
                   Uploaded {material.uploadedAt.toLocaleDateString()}
                 </p>
                 {material.fileName && (
-                  <p className="text-xs text-gray-600 mt-2 bg-gray-100 px-2 py-1 rounded inline-block">File: {material.fileName}</p>
+                  <p className="text-xs text-gray-600 mt-2 bg-gray-100 px-2 py-1 rounded inline-block truncate max-w-full" title={material.fileName}>File: {material.fileName}</p>
                 )}
               </div>
               {material.url && (
@@ -524,13 +527,13 @@ const MaterialsTab: React.FC<{ course: Course }> = ({ course }) => {
         ))}
 
         {materials.length === 0 && (
-          <div className="text-center py-12 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-2xl border-2 border-dashed border-blue-200">
-            <div className="animate-pulse">
-              <FileText className="h-16 w-16 text-blue-400 mx-auto mb-6" />
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">No materials available</h4>
-            <p className="text-gray-600 text-lg">Materials will appear here when uploaded by your teacher</p>
-          </div>
+          <EmptyState
+            icon={FileText}
+            title="No materials available"
+            description="Materials will appear here when uploaded by your teacher"
+            variant="minimal"
+            className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 border-blue-200"
+          />
         )}
       </div>
     </div>
@@ -540,6 +543,7 @@ const MaterialsTab: React.FC<{ course: Course }> = ({ course }) => {
 const AssignmentsTab: React.FC<{ course: Course; studentId: string }> = ({ course, studentId }) => {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [submissions, setSubmissions] = useState<{ [assignmentId: string]: Submission }>({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadAssignments();
@@ -588,8 +592,14 @@ const AssignmentsTab: React.FC<{ course: Course; studentId: string }> = ({ cours
       setSubmissions(submissionsData);
     } catch (error) {
       console.error("Error loading assignments:", error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) {
+    return <SkeletonLoader variant="list" count={3} />;
+  }
 
   const submitAssignment = async (assignmentId: string, content: string) => {
     try {
@@ -607,10 +617,10 @@ const AssignmentsTab: React.FC<{ course: Course; studentId: string }> = ({ cours
   };
 
   return (
-    <div>
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Assignments</h3>
+    <div className="pb-4">
+      <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-3 sm:mb-4">Assignments</h3>
 
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4 lg:space-y-5">
         {assignments.map((assignment) => (
           <AssignmentCard
             key={assignment.id}
@@ -620,13 +630,13 @@ const AssignmentsTab: React.FC<{ course: Course; studentId: string }> = ({ cours
         ))}
 
         {assignments.length === 0 && (
-          <div className="text-center py-12 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 rounded-2xl border-2 border-dashed border-green-200">
-            <div className="animate-pulse">
-              <CheckCircle className="h-16 w-16 text-green-400 mx-auto mb-6" />
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">No assignments yet</h4>
-            <p className="text-gray-600 text-lg">Assignments will appear here when created by your teacher</p>
-          </div>
+          <EmptyState
+            icon={CheckCircle}
+            title="No assignments yet"
+            description="Assignments will appear here when created by your teacher"
+            variant="minimal"
+            className="bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 border-green-200"
+          />
         )}
       </div>
     </div>
@@ -653,28 +663,28 @@ const AssignmentCard: React.FC<{
   const isSubmitted = !!assignment.submission;
 
   return (
-    <div className="bg-gradient-to-r from-white via-green-50 to-emerald-50 border border-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
-      <div className="flex items-start justify-between mb-6">
-        <div className="flex-1">
-          <h4 className="font-bold text-gray-900 text-lg">{assignment.title}</h4>
-          <p className="text-gray-700 text-sm mt-2 leading-relaxed">{assignment.description}</p>
-          <div className="flex items-center gap-4 mt-4 text-sm">
-            <div className="flex items-center gap-2 bg-white/50 rounded-lg px-3 py-1">
-              <Calendar className="h-5 w-5 text-blue-500" />
+    <div className="bg-gradient-to-r from-white via-green-50 to-emerald-50 border border-green-100 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+        <div className="flex-1 min-w-0">
+          <h4 className="font-bold text-gray-900 text-base sm:text-lg truncate" title={assignment.title}>{assignment.title}</h4>
+          <p className="text-gray-700 text-xs sm:text-sm mt-1 sm:mt-2 leading-relaxed line-clamp-2">{assignment.description}</p>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 sm:gap-4 mt-3 sm:mt-4 text-xs sm:text-sm">
+            <div className="flex items-center gap-1.5 sm:gap-2 bg-white/50 rounded-lg px-2 sm:px-3 py-1">
+              <Calendar className="h-4 w-4 sm:h-5 sm:w-5 text-blue-500 flex-shrink-0" />
               <span className="font-medium text-gray-700">Due: {assignment.dueDate.toLocaleDateString()}</span>
             </div>
             {isOverdue && !isSubmitted && (
-              <span className="bg-red-100 text-red-700 font-semibold px-3 py-1 rounded-full">Overdue</span>
+              <span className="bg-red-100 text-red-700 font-semibold px-2 sm:px-3 py-1 rounded-full text-xs">Overdue</span>
             )}
             {isSubmitted && (
-              <span className="bg-green-100 text-green-700 font-semibold px-3 py-1 rounded-full">Submitted</span>
+              <span className="bg-green-100 text-green-700 font-semibold px-2 sm:px-3 py-1 rounded-full text-xs">Submitted</span>
             )}
           </div>
         </div>
         {!isSubmitted && (
           <button
             onClick={() => setShowSubmitForm(true)}
-            className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-sm"
+            className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 text-xs sm:text-sm w-full sm:w-auto"
           >
             Submit
           </button>
@@ -742,6 +752,7 @@ const AssignmentCard: React.FC<{
     const navigate = useNavigate();
     const [exams, setExams] = useState<Exam[]>([]);
     const [attempts, setAttempts] = useState<{ [examId: string]: ExamAttempt[] }>({});
+    const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadExams();
@@ -812,8 +823,14 @@ const AssignmentCard: React.FC<{
       setAttempts(attemptsData);
     } catch (error) {
       console.error("Error loading exams:", error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) {
+    return <SkeletonLoader variant="list" count={3} />;
+  }
 
   // Function to check if student is eligible for exam based on assignment criteria
   const checkExamEligibility = (student: StudentUser | null, exam: Exam): boolean => {
@@ -926,13 +943,13 @@ const AssignmentCard: React.FC<{
         ))}
 
         {exams.length === 0 && (
-          <div className="text-center py-12 bg-gradient-to-br from-purple-50 via-pink-50 to-rose-50 rounded-2xl border-2 border-dashed border-purple-200">
-            <div className="animate-pulse">
-              <Award className="h-16 w-16 text-purple-400 mx-auto mb-6" />
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">No exams available</h4>
-            <p className="text-gray-600 text-lg">Exams will appear here when scheduled by your teacher</p>
-          </div>
+          <EmptyState
+            icon={Award}
+            title="No exams available"
+            description="Exams will appear here when scheduled by your teacher"
+            variant="minimal"
+            className="bg-gradient-to-br from-purple-50 via-pink-50 to-rose-50 border-purple-200"
+          />
         )}
       </div>
     </div>
@@ -941,6 +958,7 @@ const AssignmentCard: React.FC<{
 
 const AttendanceTab: React.FC<{ course: Course; studentId: string }> = ({ course, studentId }) => {
   const [attendanceRecords, setAttendanceRecords] = useState<Attendance[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadAttendance();
@@ -968,8 +986,14 @@ const AttendanceTab: React.FC<{ course: Course; studentId: string }> = ({ course
       setAttendanceRecords(records);
     } catch (error) {
       console.error("Error loading attendance:", error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) {
+    return <SkeletonLoader variant="list" count={5} />;
+  }
 
   const getAttendanceStats = () => {
     const total = attendanceRecords.length;
@@ -1038,13 +1062,13 @@ const AttendanceTab: React.FC<{ course: Course; studentId: string }> = ({ course
         ))}
 
         {attendanceRecords.length === 0 && (
-          <div className="text-center py-12 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-2xl border-2 border-dashed border-blue-200">
-            <div className="animate-pulse">
-              <Calendar className="h-16 w-16 text-blue-400 mx-auto mb-6" />
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">No attendance records</h4>
-            <p className="text-gray-600 text-lg">Attendance records will appear here once marked by your teacher</p>
-          </div>
+          <EmptyState
+            icon={Calendar}
+            title="No attendance records"
+            description="Attendance records will appear here once marked by your teacher"
+            variant="minimal"
+            className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 border-blue-200"
+          />
         )}
       </div>
     </div>
@@ -1053,6 +1077,7 @@ const AttendanceTab: React.FC<{ course: Course; studentId: string }> = ({ course
 
 const AnnouncementsTab: React.FC<{ course: Course }> = ({ course }) => {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadAnnouncements();
@@ -1077,8 +1102,14 @@ const AnnouncementsTab: React.FC<{ course: Course }> = ({ course }) => {
       setAnnouncements(announcementsData);
     } catch (error) {
       console.error("Error loading announcements:", error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) {
+    return <SkeletonLoader variant="list" count={3} />;
+  }
 
   return (
     <div>
@@ -1103,13 +1134,13 @@ const AnnouncementsTab: React.FC<{ course: Course }> = ({ course }) => {
         ))}
 
         {announcements.length === 0 && (
-          <div className="text-center py-12 bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 rounded-2xl border-2 border-dashed border-yellow-200">
-            <div className="animate-pulse">
-              <Megaphone className="h-16 w-16 text-yellow-400 mx-auto mb-6" />
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent">No announcements yet</h4>
-            <p className="text-gray-600 text-lg">Important updates from your teacher will appear here</p>
-          </div>
+          <EmptyState
+            icon={Megaphone}
+            title="No announcements yet"
+            description="Important updates from your teacher will appear here"
+            variant="minimal"
+            className="bg-gradient-to-br from-yellow-50 via-orange-50 to-red-50 border-yellow-200"
+          />
         )}
       </div>
     </div>
@@ -1125,6 +1156,7 @@ const ProgressTab: React.FC<{ course: Course; studentId: string }> = ({ course, 
     examsCompleted: 0,
     totalExams: 0
   });
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     calculateProgress();
@@ -1201,8 +1233,19 @@ const ProgressTab: React.FC<{ course: Course; studentId: string }> = ({ course, 
       });
     } catch (error) {
       console.error("Error calculating progress:", error);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <SkeletonLoader variant="card" count={2} />
+        <SkeletonLoader variant="list" count={3} />
+      </div>
+    );
+  }
 
   return (
     <div>

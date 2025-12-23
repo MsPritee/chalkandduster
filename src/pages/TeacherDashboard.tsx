@@ -22,7 +22,10 @@ import {
   UserCheck,
   BarChart3,
   MessageSquare,
-  X
+  X,
+  Menu,
+  PanelLeftOpen,
+  PanelLeftClose
 } from 'lucide-react';
 import { db } from "../firebase.ts";
 import {
@@ -40,13 +43,20 @@ import {
 import { Course, Assignment, Submission, Announcement, Material, Attendance } from '../types/entities';
 import { TeacherUser, StudentUser } from '../types/user';
 import Loader from '../components/Loader';
+import DashboardNav from '../components/DashboardNav';
+import { useTabState } from '../hooks/useTabState';
+import EmptyState from '../components/EmptyState';
+import SkeletonLoader from '../components/SkeletonLoader';
 
 type TabType = 'courses' | 'materials' | 'assignments' | 'grading' | 'attendance' | 'students' | 'announcements';
 
 const TeacherDashboard: React.FC = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<TabType>(() => {
-    return (localStorage.getItem('teacherActiveTab') as TabType) || 'courses';
+  const [activeTab, setActiveTab] = useTabState<TabType>({
+    defaultTab: 'courses',
+    localStorageKey: 'teacherActiveTab',
+    queryParamKey: 'tab',
+    validTabs: ['courses', 'materials', 'assignments', 'grading', 'attendance', 'students', 'announcements'],
   });
   const [teacher, setTeacher] = useState<TeacherUser | null>(null);
   const [courses, setCourses] = useState<Course[]>([]);
@@ -71,10 +81,6 @@ const TeacherDashboard: React.FC = () => {
     loadTeacherData(teacherData.id);
   }, [navigate]);
 
-  // Save active tab to localStorage
-  useEffect(() => {
-    localStorage.setItem('teacherActiveTab', activeTab);
-  }, [activeTab]);
 
   const loadTeacherData = async (teacherId: string) => {
     try {
@@ -125,7 +131,10 @@ const TeacherDashboard: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-orange-50 to-red-50">
+    <div className="relative min-h-screen bg-gradient-to-br from-gray-50 via-orange-50 to-red-50 overflow-hidden">
+      <div className="pointer-events-none absolute -top-16 -left-24 h-80 w-80 bg-orange-300/25 blur-3xl" />
+      <div className="pointer-events-none absolute top-48 -right-24 h-72 w-72 bg-rose-300/20 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-12 left-12 h-64 w-64 bg-amber-300/20 blur-3xl" />
       {/* Header */}
       <div className="bg-gradient-to-r from-white via-orange-50 to-red-50 shadow-xl border-b-2 border-orange-200">
         <div className="container-custom">
@@ -156,37 +165,26 @@ const TeacherDashboard: React.FC = () => {
         </div>
       </div>
 
-      <div className="container-custom py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <div className="container-custom py-8 px-4 sm:px-6">
+        <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 relative">
           {/* Sidebar Navigation */}
-          <div className="w-full lg:w-72 flex-shrink-0">
-            <div className="bg-gradient-to-br from-white via-orange-50 to-red-50 rounded-2xl shadow-2xl p-6 border border-orange-100">
-              <h2 className="text-xl font-bold text-gray-900 mb-6 bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">Navigation</h2>
-              <nav className="space-y-3">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl text-left transition-all duration-300 ${
-                        activeTab === tab.id
-                          ? 'bg-gradient-to-r from-orange-500 to-red-500 text-white shadow-lg transform scale-105'
-                          : 'text-gray-700 hover:bg-gradient-to-r hover:from-orange-100 hover:to-red-100 hover:shadow-md'
-                      }`}
-                    >
-                      <Icon className="h-6 w-6" />
-                      <span className="font-semibold">{tab.label}</span>
-                      {activeTab === tab.id && <ChevronRight className="h-5 w-5 ml-auto animate-pulse" />}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
+          <DashboardNav
+            tabs={tabs}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            title="Navigation"
+            theme={{
+              primary: 'from-orange-500 to-red-500',
+              secondary: 'from-orange-100 to-red-100',
+              hover: 'from-orange-100 to-red-100',
+              hoverSecondary: 'from-orange-50 to-red-50',
+            }}
+            localStorageKey="teacherActiveTab"
+            queryParamKey="tab"
+          >
             {/* Course Selector */}
             {courses.length > 0 && (
-              <div className="bg-gradient-to-br from-white via-red-50 to-pink-50 rounded-2xl shadow-xl p-6 mt-6 border border-red-100">
+              <div className="bg-gradient-to-br from-white via-red-50 to-pink-50 rounded-2xl shadow-xl p-6 border border-red-100">
                 <h3 className="text-lg font-bold text-gray-900 mb-4 bg-gradient-to-r from-red-600 to-pink-600 bg-clip-text text-transparent">Select Course</h3>
                 <select
                   value={selectedCourse?.id || ''}
@@ -204,16 +202,16 @@ const TeacherDashboard: React.FC = () => {
                 </select>
               </div>
             )}
-          </div>
+          </DashboardNav>
 
           {/* Main Content */}
           <div className="flex-1">
-            <div className="bg-gradient-to-br from-white via-gray-50 to-orange-50 rounded-2xl shadow-2xl p-8 border border-orange-100">
+            <div className="max-w-4xl mx-auto bg-gradient-to-br from-white via-gray-50 to-orange-50 rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-8 border border-orange-100 transition-all duration-300 hover:-translate-y-1 backdrop-blur-sm pb-20 sm:pb-24">
               {selectedCourse ? (
                 <div>
-                  <div className="mb-8">
-                    <h2 className="text-2xl font-bold bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 bg-clip-text text-transparent">{selectedCourse.name}</h2>
-                    <p className="text-gray-700 mt-2 font-medium">{selectedCourse.description}</p>
+                  <div className="mb-6 sm:mb-8">
+                    <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-600 via-red-600 to-pink-600 bg-clip-text text-transparent truncate" title={selectedCourse.name}>{selectedCourse.name}</h2>
+                    <p className="text-gray-700 mt-1 sm:mt-2 text-sm sm:text-base font-medium line-clamp-2">{selectedCourse.description}</p>
                   </div>
 
                   {/* Tab Content */}
@@ -356,32 +354,32 @@ const MaterialsTab: React.FC<{ course: Course; teacherId: string }> = ({ course,
         />
       )}
 
-      <div className="space-y-6">
+      <div className="space-y-4 sm:space-y-5 lg:space-y-6">
         {materials.map((material) => (
-          <div key={material.id} className="bg-gradient-to-r from-white via-orange-50 to-red-50 border border-orange-100 rounded-2xl p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
-            <div className="flex items-start justify-between">
-              <div className="flex items-start gap-4">
-                <div className={`p-3 rounded-2xl ${
+          <div key={material.id} className="bg-gradient-to-r from-white via-orange-50 to-red-50 border border-orange-100 rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
+                <div className={`p-2 sm:p-3 rounded-2xl flex-shrink-0 ${
                   material.type === 'video' ? 'bg-red-100 text-red-600' :
                   material.type === 'file' ? 'bg-blue-100 text-blue-600' :
                   material.type === 'link' ? 'bg-green-100 text-green-600' :
                   'bg-purple-100 text-purple-600'
                 }`}>
-                  {material.type === 'video' && <Video className="h-6 w-6" />}
-                  {material.type === 'file' && <File className="h-6 w-6" />}
-                  {material.type === 'link' && <LinkIcon className="h-6 w-6" />}
-                  {material.type === 'note' && <FileText className="h-6 w-6" />}
+                  {material.type === 'video' && <Video className="h-5 w-5 sm:h-6 sm:w-6" />}
+                  {material.type === 'file' && <File className="h-5 w-5 sm:h-6 sm:w-6" />}
+                  {material.type === 'link' && <LinkIcon className="h-5 w-5 sm:h-6 sm:w-6" />}
+                  {material.type === 'note' && <FileText className="h-5 w-5 sm:h-6 sm:w-6" />}
                 </div>
-                <div>
-                  <h4 className="font-bold text-gray-900 text-lg">{material.title}</h4>
+                <div className="min-w-0 flex-1">
+                  <h4 className="font-bold text-gray-900 text-base sm:text-lg truncate" title={material.title}>{material.title}</h4>
                   {material.description && (
-                    <p className="text-gray-700 text-sm mt-2 leading-relaxed">{material.description}</p>
+                    <p className="text-gray-700 text-xs sm:text-sm mt-1 sm:mt-2 leading-relaxed line-clamp-2">{material.description}</p>
                   )}
-                  <p className="text-xs text-orange-600 font-medium mt-3 bg-orange-100 px-3 py-1 rounded-full inline-block">
+                  <p className="text-xs text-orange-600 font-medium mt-2 sm:mt-3 bg-orange-100 px-2 sm:px-3 py-1 rounded-full inline-block">
                     Uploaded {material.uploadedAt.toLocaleDateString()}
                   </p>
                   {material.fileName && (
-                    <p className="text-xs text-gray-600 mt-2 bg-gray-100 px-2 py-1 rounded inline-block">File: {material.fileName}</p>
+                    <p className="text-xs text-gray-600 mt-2 bg-gray-100 px-2 py-1 rounded inline-block truncate max-w-full" title={material.fileName}>File: {material.fileName}</p>
                   )}
                 </div>
               </div>

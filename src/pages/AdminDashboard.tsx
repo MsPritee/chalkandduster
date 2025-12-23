@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Edit, Trash2, Save, X, Calendar, Clock, BookOpen, Sparkles, Database, PenTool, FileText, FileSpreadsheet, FileIcon, Users, Building, GraduationCap, ChevronRight, UserPlus, UserCheck, UserX, BarChart3, Megaphone, Upload, Download, HelpCircle, CheckCircle } from 'lucide-react';
+import { Plus, Edit, Trash2, Save, X, Calendar, Clock, BookOpen, Sparkles, Database, PenTool, FileText, FileSpreadsheet, FileIcon, Users, Building, GraduationCap, UserCheck, BarChart3, Megaphone, Upload, Download, HelpCircle, CheckCircle } from 'lucide-react';
 import { db } from "../firebase.ts";
 import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, where } from "firebase/firestore";
-import { generateQuizQuestions, GeneratedQuestion } from '../services/ai';
+import { generateQuizQuestions } from '../services/ai';
 import quizData from '../data/quizData';
 import topicDetails from '../data/topicDetails';
 import * as XLSX from 'xlsx';
@@ -11,6 +11,15 @@ import Loader from '../components/Loader';
 import { UserType, TeacherUser, StudentUser } from '../types/user';
 import { Department, Batch, Course } from '../types/entities';
 import { assignStudentsToCourse } from '../services/courseAssignment';
+import DashboardNav from '../components/DashboardNav';
+import { useTabState } from '../hooks/useTabState';
+import Button from '../components/Button';
+import Card from '../components/Card';
+import EmptyState from '../components/EmptyState';
+import SkeletonLoader from '../components/SkeletonLoader';
+import Skeleton from '../components/Skeleton';
+import Modal from '../components/Modal';
+import DataTable, { Column } from '../components/DataTable';
 
 interface Question {
   questionText: string;
@@ -54,8 +63,11 @@ type TabType = 'exams' | 'users' | 'departments' | 'batches' | 'courses' | 'reso
 
 const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<TabType>(() => {
-    return (localStorage.getItem('adminActiveTab') as TabType) || 'exams';
+  const [activeTab, setActiveTab] = useTabState<TabType>({
+    defaultTab: 'exams',
+    localStorageKey: 'adminActiveTab',
+    queryParamKey: 'tab',
+    validTabs: ['exams', 'users', 'departments', 'batches', 'courses', 'resources', 'announcements', 'analytics'],
   });
   const [exams, setExams] = useState<Exam[]>([]);
   const [users, setUsers] = useState<UserType[]>([]);
@@ -85,11 +97,6 @@ const AdminDashboard: React.FC = () => {
 
     loadDataForTab(activeTab);
   }, [navigate, activeTab]);
-
-  // Save active tab to localStorage
-  useEffect(() => {
-    localStorage.setItem('adminActiveTab', activeTab);
-  }, [activeTab]);
 
   useEffect(() => {
     loadCourses();
@@ -554,18 +561,36 @@ const AdminDashboard: React.FC = () => {
     { id: 'analytics' as TabType, label: 'Analytics', icon: BarChart3 },
   ];
 
+  // Show skeleton loader instead of full page loader for better UX
   if (loading) {
-    return <Loader size="lg" message={`Loading ${activeTab}...`} />;
+    return (
+      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-4 sm:p-6 lg:p-8 border border-gray-200 pb-20 sm:pb-24">
+        <div className="mb-6 sm:mb-8">
+          <Skeleton variant="rectangular" width="200px" height={32} className="mb-2" />
+          <Skeleton variant="rectangular" width="300px" height={20} />
+        </div>
+        {activeTab === 'exams' && <SkeletonLoader variant="card" count={3} />}
+        {activeTab === 'users' && <SkeletonLoader variant="list" count={5} />}
+        {activeTab === 'departments' && <SkeletonLoader variant="card" count={3} />}
+        {activeTab === 'courses' && <SkeletonLoader variant="card" count={3} />}
+        {(activeTab === 'batches' || activeTab === 'resources' || activeTab === 'announcements' || activeTab === 'analytics') && (
+          <SkeletonLoader variant="list" count={3} />
+        )}
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
+    <div className="relative min-h-screen bg-gray-50 overflow-hidden">
+      <div className="pointer-events-none absolute -top-16 -left-28 h-88 w-88 bg-indigo-300/25 blur-3xl" />
+      <div className="pointer-events-none absolute top-52 -right-32 h-80 w-80 bg-fuchsia-300/20 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-12 left-16 h-72 w-72 bg-cyan-300/20 blur-3xl" />
       {/* Header */}
-      <div className="bg-gradient-to-r from-white via-indigo-50 to-purple-50 shadow-xl border-b-2 border-indigo-200">
+      <div className="bg-white shadow-md border-b border-gray-200">
         <div className="container-custom">
           <div className="flex flex-col sm:flex-row justify-between items-center py-6 px-4">
             <div className="mb-4 sm:mb-0">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Admin Dashboard</h1>
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Admin Dashboard</h1>
               <p className="text-gray-600 font-medium">Manage your educational platform</p>
             </div>
             <button
@@ -579,87 +604,87 @@ const AdminDashboard: React.FC = () => {
         </div>
       </div>
 
-      <div className="container-custom py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
+      <div className="container-custom py-8 px-4 sm:px-6">
+        <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 relative">
           {/* Sidebar Navigation */}
-          <div className="w-full lg:w-72 flex-shrink-0">
-            <div className="bg-gradient-to-br from-white via-indigo-50 to-purple-50 rounded-2xl shadow-2xl p-6 border border-indigo-100">
-              <h2 className="text-xl font-bold text-gray-900 mb-6 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Management</h2>
-              <nav className="space-y-3">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl text-left transition-all duration-300 ${
-                        activeTab === tab.id
-                          ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white shadow-lg transform scale-105'
-                          : 'text-gray-700 hover:bg-gradient-to-r hover:from-indigo-100 hover:to-purple-100 hover:shadow-md'
-                      }`}
-                    >
-                      <Icon className="h-6 w-6" />
-                      <span className="font-semibold">{tab.label}</span>
-                      {activeTab === tab.id && <ChevronRight className="h-5 w-5 ml-auto animate-pulse" />}
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-          </div>
+          <DashboardNav<TabType>
+            tabs={tabs}
+            activeTab={activeTab}
+            onTabChange={(tab) => setActiveTab(tab as TabType)}
+            title="Management"
+            theme={{
+              primary: 'from-indigo-500 to-purple-500',
+              secondary: 'from-indigo-100 to-purple-100',
+              hover: 'from-indigo-100 to-purple-100',
+              hoverSecondary: 'from-indigo-50 to-purple-50',
+            }}
+            localStorageKey="adminActiveTab"
+            queryParamKey="tab"
+          />
 
           {/* Main Content */}
           <div className="flex-1">
-            <div className="bg-gradient-to-br from-white via-gray-50 to-indigo-50 rounded-2xl shadow-2xl p-8 border border-indigo-100">
+            <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-200 transition-all duration-300 hover:shadow-xl">
               {/* Tab Header */}
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent capitalize">{activeTab}</h2>
+                  <h2 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent capitalize">{activeTab}</h2>
                   <p className="text-gray-700 mt-2 font-medium">Manage {activeTab} in your system</p>
                 </div>
                 {activeTab === 'courses' && (
-                  <button
+                  <Button
                     onClick={() => setShowCourseForm(true)}
-                    className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-indigo-600 hover:to-purple-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                    variant="primary"
+                    size="md"
+                    icon={Plus}
+                    iconPosition="left"
                   >
-                    <Plus className="h-5 w-5" />
                     Create Course
-                  </button>
+                  </Button>
                 )}
                 {activeTab === 'departments' && (
-                  <button
+                  <Button
                     onClick={() => setShowDepartmentForm(true)}
-                    className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-indigo-600 hover:to-purple-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                    variant="primary"
+                    size="md"
+                    icon={Plus}
+                    iconPosition="left"
                   >
-                    <Plus className="h-5 w-5" />
                     Create Department
-                  </button>
+                  </Button>
                 )}
                 {activeTab === 'exams' && (
-                  <button
+                  <Button
                     onClick={() => setShowCreateForm(true)}
-                    className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-indigo-600 hover:to-purple-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                    variant="primary"
+                    size="md"
+                    icon={Plus}
+                    iconPosition="left"
                   >
-                    <Plus className="h-5 w-5" />
                     Create Exam
-                  </button>
+                  </Button>
                 )}
                 {activeTab === 'users' && (
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <button
+                    <Button
                       onClick={() => setShowUserForm(true)}
-                      className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-indigo-600 hover:to-purple-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                      variant="primary"
+                      size="md"
+                      icon={Plus}
+                      iconPosition="left"
                     >
-                      <Plus className="h-5 w-5" />
                       Add User
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={() => setShowBulkUserImport(true)}
-                      className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-600 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center gap-2"
+                      variant="primary"
+                      size="md"
+                      icon={Upload}
+                      iconPosition="left"
+                      className="bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600"
                     >
-                      <Upload className="h-5 w-5" />
                       Bulk Import
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>
@@ -858,7 +883,7 @@ const CourseForm: React.FC<CourseFormProps> = ({ course, onSave, onCancel }) => 
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-gradient-to-br from-white via-green-50 to-emerald-50 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-green-200">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200">
         <div className="p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent">
@@ -1073,67 +1098,78 @@ const ExamsTab: React.FC<{
   onEdit: (exam: Exam) => void;
   onDelete: (examId: string) => void;
 }> = ({ exams, onEdit, onDelete }) => {
-  return (
-    <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-        {exams.map((exam) => (
-          <div key={exam.id} className="bg-gradient-to-br from-white via-blue-50 to-indigo-50 rounded-2xl shadow-xl p-6 border border-indigo-100 hover:shadow-2xl hover:transform hover:scale-[1.02] transition-all duration-300">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">{exam.title}</h3>
-                <p className="text-gray-700 text-sm mb-3 leading-relaxed">{exam.description}</p>
-                <p className="text-xs text-indigo-600 font-medium mb-4">Created by: {exam.createdByName || 'Unknown'}</p>
-                <div className="space-y-3 text-sm text-gray-600">
-                  <div className="flex items-center gap-3 bg-white/50 rounded-lg p-2">
-                    <BookOpen className="h-5 w-5 text-indigo-500" />
-                    <span className="font-medium">{exam.questions.length} questions</span>
-                  </div>
-                  <div className="flex items-center gap-3 bg-white/50 rounded-lg p-2">
-                    <Clock className="h-5 w-5 text-purple-500" />
-                    <span className="font-medium">{exam.durationMinutes} minutes</span>
-                  </div>
-                  <div className="flex items-center gap-3 bg-white/50 rounded-lg p-2">
-                    <Calendar className="h-5 w-5 text-pink-500" />
-                    <span className="font-medium">{exam.startTime.toLocaleDateString()} - {exam.endTime.toLocaleDateString()}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <button
-                onClick={() => onEdit(exam)}
-                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
-              >
-                <Edit className="h-5 w-5" />
-                Edit
-              </button>
-              <button
-                onClick={() => exam.id && onDelete(exam.id)}
-                className="flex-1 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
-              >
-                <Trash2 className="h-5 w-5" />
-                Delete
-              </button>
-            </div>
+  const columns: Column<Exam>[] = [
+    {
+      key: 'title',
+      header: 'Title',
+      render: (exam) => (
+        <div className="min-w-0">
+          <div className="font-semibold text-gray-900 truncate" title={exam.title}>
+            {exam.title}
           </div>
-        ))}
-      </div>
-
-      {exams.length === 0 && (
-        <div className="text-center py-16 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 rounded-2xl border-2 border-dashed border-indigo-200">
-          <div className="animate-bounce">
-            <BookOpen className="h-20 w-20 text-indigo-400 mx-auto mb-6" />
-          </div>
-          <h3 className="text-2xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">No exams created yet</h3>
-          <p className="text-gray-600 mb-8 text-lg">Create your first exam to get started with your educational platform</p>
-          <button
-            onClick={() => {}}
-            className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-8 py-4 rounded-2xl font-bold hover:from-indigo-600 hover:to-purple-600 shadow-xl hover:shadow-2xl transform hover:scale-110 transition-all duration-300"
-          >
-            Create First Exam
-          </button>
+          <div className="text-xs text-gray-500 mt-0.5 line-clamp-1">{exam.description}</div>
         </div>
-      )}
+      ),
+      className: 'max-w-xs',
+    },
+    {
+      key: 'createdBy',
+      header: 'Created By',
+      render: (exam) => (
+        <span className="text-gray-700">{exam.createdByName || 'Unknown'}</span>
+      ),
+    },
+    {
+      key: 'questions',
+      header: 'Questions',
+      render: (exam) => (
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 text-indigo-500" />
+          <span className="text-gray-700">{exam.questions.length}</span>
+        </div>
+      ),
+    },
+    {
+      key: 'duration',
+      header: 'Duration',
+      render: (exam) => (
+        <div className="flex items-center gap-2">
+          <Clock className="h-4 w-4 text-purple-500" />
+          <span className="text-gray-700">{exam.durationMinutes} min</span>
+        </div>
+      ),
+    },
+    {
+      key: 'dates',
+      header: 'Date Range',
+      render: (exam) => (
+        <div className="flex items-center gap-2">
+          <Calendar className="h-4 w-4 text-pink-500" />
+          <span className="text-gray-700 text-xs">
+            {exam.startTime.toLocaleDateString()} - {exam.endTime.toLocaleDateString()}
+          </span>
+        </div>
+      ),
+      className: 'max-w-xs',
+    },
+  ];
+
+  return (
+    <div className="max-w-7xl mx-auto pb-20 sm:pb-24">
+      <DataTable
+        data={exams}
+        columns={columns}
+        actions={{
+          onEdit,
+          onDelete: (exam) => exam.id && onDelete(exam.id),
+        }}
+        emptyState={{
+          icon: BookOpen,
+          title: 'No exams created yet',
+          description: 'Create your first exam to get started with your educational platform',
+        }}
+        getItemKey={(exam) => exam.id || ''}
+      />
     </div>
   );
 };
@@ -1143,54 +1179,84 @@ const UsersTab: React.FC<{
   onEdit: (user: UserType) => void;
   onDelete: (userId: string) => void;
 }> = ({ users, onEdit, onDelete }) => {
-  return (
-    <div>
-      <div className="space-y-6">
-        {users.map((user) => (
-          <div key={user.id} className="bg-gradient-to-r from-white via-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl p-6 shadow-lg hover:shadow-xl hover:transform hover:scale-[1.01] transition-all duration-300">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-6">
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg ${
-                  user.role === 'admin' ? 'bg-gradient-to-br from-purple-400 to-purple-600 text-white' :
-                  user.role === 'teacher' ? 'bg-gradient-to-br from-green-400 to-green-600 text-white' :
-                  'bg-gradient-to-br from-blue-400 to-blue-600 text-white'
-                }`}>
-                  <span className="text-2xl">{user.role === 'admin' ? '👑' : user.role === 'teacher' ? '👨‍🏫' : '👨‍🎓'}</span>
-                </div>
-                <div>
-                  <h4 className="font-bold text-gray-900 text-lg">{user.name}</h4>
-                  <p className="text-gray-600 text-sm font-medium">{user.email}</p>
-                  <p className="text-xs text-indigo-600 font-semibold capitalize bg-indigo-100 px-2 py-1 rounded-full inline-block mt-1">{user.role}</p>
-                </div>
-              </div>
-              <div className="flex gap-3">
-                <button
-                  onClick={() => onEdit(user)}
-                  className="bg-blue-500 text-white p-3 rounded-xl hover:bg-blue-600 shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200"
-                >
-                  <Edit className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={() => user.id && onDelete(user.id)}
-                  className="bg-red-500 text-white p-3 rounded-xl hover:bg-red-600 shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200"
-                >
-                  <Trash2 className="h-5 w-5" />
-                </button>
-              </div>
+  const columns: Column<UserType>[] = [
+    {
+      key: 'avatar',
+      header: 'User',
+      render: (user) => (
+        <div className="flex items-center gap-3">
+          <div
+            className={`w-10 h-10 flex-shrink-0 rounded-xl flex items-center justify-center shadow-md ${
+              user.role === 'admin' ? 'bg-gradient-to-br from-indigo-500 to-purple-500 text-white' :
+              user.role === 'teacher' ? 'bg-gradient-to-br from-indigo-500 to-purple-500 text-white' :
+              'bg-gradient-to-br from-indigo-500 to-purple-500 text-white'
+            }`}
+          >
+            <span className="text-lg">{user.role === 'admin' ? '👑' : user.role === 'teacher' ? '👨‍🏫' : '👨‍🎓'}</span>
+          </div>
+          <div className="min-w-0">
+            <div className="font-semibold text-gray-900 truncate" title={user.name}>
+              {user.name}
+            </div>
+            <div className="text-xs text-gray-500 truncate" title={user.email}>
+              {user.email}
             </div>
           </div>
-        ))}
+        </div>
+      ),
+      className: 'max-w-xs',
+    },
+    {
+      key: 'role',
+      header: 'Role',
+      render: (user) => (
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize bg-indigo-100 text-indigo-800">
+          {user.role}
+        </span>
+      ),
+    },
+    {
+      key: 'department',
+      header: 'Department',
+      render: (user) => {
+        const student = user as StudentUser;
+        const teacher = user as TeacherUser;
+        return (
+          <span className="text-gray-700 text-sm">
+            {student.departmentId || teacher.departmentId || 'N/A'}
+          </span>
+        );
+      },
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (user) => (
+        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+          user.active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+        }`}>
+          {user.active ? 'Active' : 'Inactive'}
+        </span>
+      ),
+    },
+  ];
 
-        {users.length === 0 && (
-          <div className="text-center py-12 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 rounded-2xl border-2 border-dashed border-indigo-200">
-            <div className="animate-pulse">
-              <Users className="h-16 w-16 text-indigo-400 mx-auto mb-6" />
-            </div>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">No users found</h4>
-            <p className="text-gray-600 text-lg">Add teachers and students to get started with your platform</p>
-          </div>
-        )}
-      </div>
+  return (
+    <div className="max-w-7xl mx-auto pb-20 sm:pb-24">
+      <DataTable
+        data={users}
+        columns={columns}
+        actions={{
+          onEdit,
+          onDelete: (user) => user.id && onDelete(user.id),
+        }}
+        emptyState={{
+          icon: Users,
+          title: 'No users found',
+          description: 'Add teachers and students to get started with your platform',
+        }}
+        getItemKey={(user) => user.id || ''}
+      />
     </div>
   );
 };
@@ -1202,62 +1268,72 @@ const DepartmentsTab: React.FC<{
   onCreate: () => void;
 }> = ({ departments, onEdit, onDelete, onCreate }) => {
   return (
-    <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+    <div className="max-w-7xl mx-auto pb-20 sm:pb-24">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {departments.map((department) => (
-          <div key={department.id} className="bg-gradient-to-br from-white via-green-50 to-emerald-50 rounded-2xl shadow-xl p-6 border border-green-100 hover:shadow-2xl hover:transform hover:scale-[1.02] transition-all duration-300">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">{department.name}</h3>
-                <p className="text-gray-700 text-sm mb-3 leading-relaxed">{department.description || 'No description provided'}</p>
+          <Card
+            key={department.id}
+            variant="gradient"
+            padding="md"
+            hover
+            className="bg-white border-gray-200"
+          >
+            <div className="flex items-start justify-between mb-4 sm:mb-6">
+              <div className="flex-1 min-w-0">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent truncate" title={department.name}>{department.name}</h3>
+                <p className="text-gray-700 text-xs sm:text-sm mb-2 sm:mb-3 leading-relaxed line-clamp-2">{department.description || 'No description provided'}</p>
                 <p className="text-xs text-green-600 font-medium mb-4 bg-green-100 px-3 py-1 rounded-full inline-block">Created: {department.createdAt.toLocaleDateString()}</p>
               </div>
             </div>
             <div className="flex gap-3">
-              <button
+              <Button
                 onClick={() => onEdit(department)}
-                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
+                variant="primary"
+                size="md"
+                icon={Edit}
+                iconPosition="left"
+                fullWidth
+                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
               >
-                <Edit className="h-5 w-5" />
                 Edit
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => department.id && onDelete(department.id)}
-                className="flex-1 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
+                variant="destructive"
+                size="md"
+                icon={Trash2}
+                iconPosition="left"
+                fullWidth
               >
-                <Trash2 className="h-5 w-5" />
                 Delete
-              </button>
+              </Button>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
       {departments.length === 0 && (
-        <div className="text-center py-16 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 rounded-2xl border-2 border-dashed border-green-200">
-          <div className="animate-bounce">
-            <Building className="h-20 w-20 text-green-400 mx-auto mb-6" />
-          </div>
-          <h3 className="text-2xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">No departments created yet</h3>
-          <p className="text-gray-600 mb-8 text-lg">Create your first department to organize your educational structure</p>
-          <button
-            onClick={onCreate}
-            className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-8 py-4 rounded-2xl font-bold hover:from-green-600 hover:to-emerald-600 shadow-xl hover:shadow-2xl transform hover:scale-110 transition-all duration-300"
-          >
-            Create First Department
-          </button>
-        </div>
+        <EmptyState
+          icon={Building}
+          title="No departments created yet"
+          description="Create your first department to organize your educational structure"
+          actionLabel="Create First Department"
+          onAction={onCreate}
+          className="bg-gray-50 border-gray-200"
+        />
       )}
     </div>
   );
 };
 
 const BatchesTab: React.FC<{ batches: Batch[] }> = ({ batches }) => (
-  <div className="text-center py-8">
-    <GraduationCap className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-    <h4 className="text-gray-500">Batches Management</h4>
-    <p className="text-sm text-gray-400 mt-1">Coming soon...</p>
-  </div>
+  <EmptyState
+    icon={GraduationCap}
+    title="Batches Management"
+    description={`Coming soon... (${batches.length} batches)`}
+    variant="minimal"
+    iconSize="sm"
+  />
 );
 
 const CoursesTab: React.FC<{
@@ -1291,27 +1367,33 @@ const CoursesTab: React.FC<{
   };
 
   return (
-    <div>
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+    <div className="max-w-7xl mx-auto pb-20 sm:pb-24">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {courses.map((course) => (
-          <div key={course.id} className="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-2xl shadow-xl p-6 border border-purple-100 hover:shadow-2xl hover:transform hover:scale-[1.02] transition-all duration-300">
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">{course.name}</h3>
-                <p className="text-gray-700 text-sm mb-3 leading-relaxed">{course.description}</p>
+          <Card
+            key={course.id}
+            variant="gradient"
+            padding="md"
+            hover
+            className="bg-white border-gray-200"
+          >
+            <div className="flex items-start justify-between mb-4 sm:mb-6">
+              <div className="flex-1 min-w-0">
+                <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent truncate" title={course.name}>{course.name}</h3>
+                <p className="text-gray-700 text-xs sm:text-sm mb-2 sm:mb-3 leading-relaxed line-clamp-2">{course.description}</p>
                 <p className="text-xs text-purple-600 font-medium mb-4 bg-purple-100 px-3 py-1 rounded-full inline-block">Created: {course.createdAt.toLocaleDateString()}</p>
                 <div className="space-y-3 text-sm text-gray-600">
                   <div className="flex items-center gap-3 bg-white/50 rounded-lg p-2">
                     <Users className="h-5 w-5 text-purple-500" />
                     <span className="font-medium">{course.studentIds.length} students enrolled</span>
                   </div>
-                  <div className="flex items-center gap-3 bg-white/50 rounded-lg p-2">
-                    <UserCheck className="h-5 w-5 text-pink-500" />
-                    <span className="font-medium">Teacher: {teachers[course.teacherId] || course.teacherId || 'Not assigned'}</span>
+                  <div className="flex items-center gap-2 sm:gap-3 bg-white/50 rounded-lg p-1.5 sm:p-2">
+                    <UserCheck className="h-4 w-4 sm:h-5 sm:w-5 text-pink-500 flex-shrink-0" />
+                    <span className="font-medium text-xs sm:text-sm truncate" title={teachers[course.teacherId] || course.teacherId || 'Not assigned'}>Teacher: {teachers[course.teacherId] || course.teacherId || 'Not assigned'}</span>
                   </div>
-                  <div className="flex items-center gap-3 bg-white/50 rounded-lg p-2">
-                    <BookOpen className="h-5 w-5 text-indigo-500" />
-                    <span className="font-medium">
+                  <div className="flex items-center gap-2 sm:gap-3 bg-white/50 rounded-lg p-1.5 sm:p-2">
+                    <BookOpen className="h-4 w-4 sm:h-5 sm:w-5 text-indigo-500 flex-shrink-0" />
+                    <span className="font-medium text-xs sm:text-sm line-clamp-1">
                       {course.assignedToAll
                         ? 'All students'
                         : `Assigned: ${[
@@ -1326,62 +1408,74 @@ const CoursesTab: React.FC<{
               </div>
             </div>
             <div className="flex gap-3">
-              <button
+              <Button
                 onClick={() => onEdit(course)}
-                className="flex-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
+                variant="primary"
+                size="md"
+                icon={Edit}
+                iconPosition="left"
+                fullWidth
+                className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
               >
-                <Edit className="h-5 w-5" />
                 Edit
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={() => course.id && onDelete(course.id)}
-                className="flex-1 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-3 rounded-xl font-semibold hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2"
+                variant="destructive"
+                size="md"
+                icon={Trash2}
+                iconPosition="left"
+                fullWidth
               >
-                <Trash2 className="h-5 w-5" />
                 Delete
-              </button>
+              </Button>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
       {courses.length === 0 && (
-        <div className="text-center py-16 bg-gradient-to-br from-purple-50 via-pink-50 to-rose-50 rounded-2xl border-2 border-dashed border-purple-200">
-          <div className="animate-bounce">
-            <BookOpen className="h-20 w-20 text-purple-400 mx-auto mb-6" />
-          </div>
-          <h3 className="text-2xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">No courses created yet</h3>
-          <p className="text-gray-600 mb-8 text-lg">Create your first course to start building your curriculum</p>
-          <button
-            onClick={onCreate}
-            className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-2xl font-bold hover:from-purple-600 hover:to-pink-600 shadow-xl hover:shadow-2xl transform hover:scale-110 transition-all duration-300"
-          >
-            Create First Course
-          </button>
-        </div>
+        <EmptyState
+          icon={BookOpen}
+          title="No courses created yet"
+          description="Create your first course to start building your curriculum"
+          actionLabel="Create First Course"
+          onAction={onCreate}
+          className="bg-gray-50 border-gray-200"
+        />
       )}
     </div>
   );
 };
 
 const ResourcesTab: React.FC = () => (
-  <div className="text-center py-8">
-    <Upload className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-    <h4 className="text-gray-500">Global Resources</h4>
-    <p className="text-sm text-gray-400 mt-1">Coming soon...</p>
-  </div>
+  <EmptyState
+    icon={Upload}
+    title="Global Resources"
+    description="Coming soon..."
+    variant="minimal"
+    iconSize="sm"
+  />
 );
 
 const AnnouncementsTab: React.FC = () => (
-  <div className="text-center py-8">
-    <Megaphone className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-    <h4 className="text-gray-500">System Announcements</h4>
-    <p className="text-sm text-gray-400 mt-1">Coming soon...</p>
-  </div>
+  <EmptyState
+    icon={Megaphone}
+    title="System Announcements"
+    description="Coming soon..."
+    variant="minimal"
+    iconSize="sm"
+  />
 );
 
+type Attempt = {
+  id: string;
+  examId?: string;
+  submittedAt: Date;
+  startedAt: Date;
+};
+
 const AnalyticsTab: React.FC = () => {
-  const [examAttempts, setExamAttempts] = useState<any[]>([]);
   const [exams, setExams] = useState<Exam[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedExam, setSelectedExam] = useState<string>('all');
@@ -1402,12 +1496,15 @@ const AnalyticsTab: React.FC = () => {
     try {
       // Load exam attempts
       const attemptsSnapshot = await getDocs(collection(db, "examAttempts"));
-      const attempts = attemptsSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-        submittedAt: doc.data().submittedAt?.toDate() || new Date(doc.data().submittedAt?.seconds * 1000),
-        startedAt: doc.data().startedAt?.toDate() || new Date(doc.data().startedAt?.seconds * 1000)
-      }));
+      const attempts: Attempt[] = attemptsSnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          examId: data.examId,
+          submittedAt: data.submittedAt?.toDate() || new Date(data.submittedAt?.seconds * 1000),
+          startedAt: data.startedAt?.toDate() || new Date(data.startedAt?.seconds * 1000)
+        };
+      });
 
       // Load exams
       const examsSnapshot = await getDocs(collection(db, "exams"));
@@ -1418,7 +1515,6 @@ const AnalyticsTab: React.FC = () => {
         endTime: doc.data().endTime?.toDate() || new Date()
       } as Exam));
 
-      setExamAttempts(attempts);
       setExams(examsData);
 
       // Filter attempts based on selected criteria
@@ -1547,6 +1643,7 @@ const AnalyticsTab: React.FC = () => {
       const attemptsSnapshot = await getDocs(query(collection(db, "examAttempts"), where("examId", "==", examId)));
       const attempts = attemptsSnapshot.docs.map(doc => ({
         id: doc.id,
+        examId,
         ...doc.data(),
         submittedAt: doc.data().submittedAt?.toDate() || new Date(doc.data().submittedAt?.seconds * 1000),
         startedAt: doc.data().startedAt?.toDate() || new Date(doc.data().startedAt?.seconds * 1000)
@@ -1669,7 +1766,7 @@ const AnalyticsTab: React.FC = () => {
       {analyticsData && (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border border-blue-200">
+            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-blue-600 text-sm font-medium">Total Attempts</p>
@@ -1678,7 +1775,7 @@ const AnalyticsTab: React.FC = () => {
                 <FileText className="h-8 w-8 text-blue-500" />
               </div>
             </div>
-            <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-green-600 text-sm font-medium">Average Score</p>
@@ -1687,7 +1784,7 @@ const AnalyticsTab: React.FC = () => {
                 <BarChart3 className="h-8 w-8 text-green-500" />
               </div>
             </div>
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border border-purple-200">
+            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-purple-600 text-sm font-medium">Pass Rate</p>
@@ -1696,7 +1793,7 @@ const AnalyticsTab: React.FC = () => {
                 <CheckCircle className="h-8 w-8 text-purple-500" />
               </div>
             </div>
-            <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-6 border border-orange-200">
+            <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-orange-600 text-sm font-medium">Total Exams</p>
@@ -1808,7 +1905,7 @@ const AnalyticsTab: React.FC = () => {
       )}
 
       {analyticsData && analyticsData.totalAttempts === 0 && (
-        <div className="text-center py-16 bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50 rounded-2xl border-2 border-dashed border-indigo-200">
+        <div className="text-center py-16 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
           <BarChart3 className="h-20 w-20 text-indigo-400 mx-auto mb-6" />
           <h3 className="text-2xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">No Exam Attempts Found</h3>
           <p className="text-gray-600 mb-8 text-lg">No exam attempts match the selected filters. Try adjusting your date range or exam selection.</p>
@@ -1818,11 +1915,11 @@ const AnalyticsTab: React.FC = () => {
       {/* Exam Details Modal */}
       {showAttemptDetails && selectedAttempt && (
         <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gradient-to-br from-white via-indigo-50 to-purple-50 rounded-3xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-y-auto border border-indigo-200">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-y-auto border border-gray-200">
             <div className="p-8">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
                     {selectedAttempt.exam.title}
                   </h2>
                   <p className="text-gray-600 mt-2">{selectedAttempt.exam.description}</p>
@@ -2050,10 +2147,10 @@ const UserForm: React.FC<UserFormProps> = ({ user, onSave, onCancel }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-gradient-to-br from-white via-blue-50 to-indigo-50 rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-blue-200">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-gray-200">
         <div className="p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
               {user ? 'Edit User' : 'Add New User'}
             </h3>
             <button
@@ -2583,10 +2680,10 @@ const ExamForm: React.FC<ExamFormProps> = ({ exam, onSave, onCancel, courses: pr
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-gradient-to-br from-white via-indigo-50 to-purple-50 rounded-3xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto border border-indigo-200">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto border border-gray-200">
         <div className="p-8">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
               {exam ? 'Edit Exam' : 'Create New Exam'}
             </h2>
             <button
@@ -2985,8 +3082,8 @@ const ExamForm: React.FC<ExamFormProps> = ({ exam, onSave, onCancel, courses: pr
         {/* AI Generation Options */}
         {showAIOptions && (
           <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50">
-            <div className="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-3xl shadow-2xl p-8 max-w-lg w-full mx-4 border border-purple-200">
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 bg-clip-text text-transparent mb-6">AI Question Generation Settings</h3>
+            <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-lg w-full mx-4 border border-gray-200">
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-6">AI Question Generation Settings</h3>
 
               <div className="space-y-4">
                 {/* Topic Selection */}
@@ -3303,10 +3400,10 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({ department, onSave, onC
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-gradient-to-br from-white via-green-50 to-emerald-50 rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-green-200">
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto border border-gray-200">
         <div className="p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 bg-clip-text text-transparent">
+            <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
               {department ? 'Edit Department' : 'Create New Department'}
             </h3>
             <div className="flex gap-3">
@@ -3375,10 +3472,10 @@ const DepartmentForm: React.FC<DepartmentFormProps> = ({ department, onSave, onC
       {/* Guide Modal */}
       {showGuide && (
         <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-gradient-to-br from-white via-blue-50 to-indigo-50 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto border border-blue-200">
+          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-y-auto border border-gray-200">
             <div className="p-6 sm:p-8">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">Department Data Entry Guide</h3>
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Department Data Entry Guide</h3>
                 <button
                   onClick={() => setShowGuide(false)}
                   className="bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-800 p-3 rounded-2xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-110"
@@ -3451,36 +3548,31 @@ const BulkUserImportModal: React.FC<BulkUserImportModalProps> = ({
   success
 }) => {
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-3xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto border border-purple-200">
-        <div className="p-6 sm:p-8">
-          <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-rose-600 bg-clip-text text-transparent">Bulk Import Users</h3>
-            <button
-              onClick={onCancel}
-              className="bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-800 p-3 rounded-2xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-110"
-            >
-              <X className="h-6 w-6" />
-            </button>
-          </div>
+    <Modal
+      isOpen={true}
+      onClose={onCancel}
+      title="Bulk Import Users"
+      size="xl"
+      ariaLabel="Bulk import users modal"
+    >
 
-        <div className="space-y-6">
-          <div>
-            <p className="text-gray-600 mb-4">
-              Import multiple users at once using CSV or Excel files. Download sample files to see the required format.
-            </p>
+      <div className="space-y-6">
+        <div>
+          <p className="text-gray-600 mb-4">
+            Import multiple users at once using CSV or Excel files. Download sample files to see the required format.
+          </p>
 
-            {error && (
-              <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 mb-4">
-                {error}
-              </div>
-            )}
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 mb-4" role="alert">
+              {error}
+            </div>
+          )}
 
-            {success && (
-              <div className="bg-green-50 border border-green-200 text-green-700 rounded-lg p-3 mb-4">
-                {success}
-              </div>
-            )}
+          {success && (
+            <div className="bg-green-50 border border-green-200 text-green-700 rounded-lg p-3 mb-4" role="alert">
+              {success}
+            </div>
+          )}
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
               {/* CSV Import */}
@@ -3493,9 +3585,10 @@ const BulkUserImportModal: React.FC<BulkUserImportModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onDownloadSample('csv')}
-                    className="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1"
+                    className="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    aria-label="Download CSV sample file"
                   >
-                    <Download className="h-4 w-4" />
+                    <Download className="h-4 w-4" aria-hidden="true" />
                     Sample
                   </button>
                 </div>
@@ -3518,9 +3611,10 @@ const BulkUserImportModal: React.FC<BulkUserImportModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onDownloadSample('excel')}
-                    className="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1"
+                    className="text-blue-600 hover:text-blue-800 text-sm flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    aria-label="Download Excel sample file"
                   >
-                    <Download className="h-4 w-4" />
+                    <Download className="h-4 w-4" aria-hidden="true" />
                     Sample
                   </button>
                 </div>
@@ -3556,19 +3650,18 @@ const BulkUserImportModal: React.FC<BulkUserImportModalProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-end">
-            <button
-              type="button"
-              onClick={onCancel}
-              className="px-4 py-2 bg-gray-600 text-white rounded-lg font-medium hover:bg-gray-700 focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
-            >
-              Close
-            </button>
-          </div>
-        </div>
+        <div className="flex flex-col sm:flex-row gap-3 justify-end">
+          <Button
+            type="button"
+            onClick={onCancel}
+            variant="secondary"
+            size="md"
+          >
+            Close
+          </Button>
         </div>
       </div>
-    </div>
+    </Modal>
   );
 };
 

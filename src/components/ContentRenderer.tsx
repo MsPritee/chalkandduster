@@ -3,14 +3,43 @@ import React from "react";
 import CodeBlock from "./CodeBlock";
 import PdfViewer from "./PdfViewer";
 
+const transformGoogleDriveUrl = (url: string | undefined): string => {
+  if (!url || !url.includes('drive.google.com')) return url || '';
+  const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (match) {
+    const fileId = match[1];
+    return `https://drive.google.com/uc?export=view&id=${encodeURIComponent(fileId)}`;
+  }
+  return url;
+};
+
+const extractYouTubeId = (url: string | undefined): { type: 'video' | 'playlist', id: string } | null => {
+  if (!url) return null;
+
+  // Check for playlist
+  const playlistMatch = url.match(/[?&]list=([^#\&\?]*)/);
+  if (playlistMatch) {
+    return { type: 'playlist', id: playlistMatch[1] };
+  }
+
+  // Check for single video
+  const videoMatch = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+  if (videoMatch) {
+    return { type: 'video', id: videoMatch[1] };
+  }
+
+  return null;
+};
+
 interface ContentBlock {
-  type: "header" | "subheader" | "text" | "code" | "image" | "table" | "pdf" | "list";
+  type: "header" | "subheader" | "text" | "code" | "image" | "table" | "pdf" | "video" | "list";
   content?: string;
   language?: string;
   code?: string;
   src?: string;
   alt?: string;
   url?: string;
+  videoUrl?: string;
   caption?: string;
   headers?: string[];
   rows?: string[][];
@@ -20,10 +49,16 @@ interface ContentBlock {
   bulletStyle?: "disc" | "circle" | "square" | "none";
 }
 
+
+
 const ContentRenderer: React.FC<{ blocks: ContentBlock[] }> = ({ blocks }) => {
   if (!blocks || blocks.length === 0) {
     return <p className="text-gray-500 dark:text-gray-400 text-center">No content available.</p>;
   }
+
+
+
+
 
   return (
     <div className="flex flex-col gap-4 p-4 bg-white dark:bg-gray-900">
@@ -54,7 +89,7 @@ const ContentRenderer: React.FC<{ blocks: ContentBlock[] }> = ({ blocks }) => {
             return (
               <img
                 key={index}
-                src={block.src}
+                src={transformGoogleDriveUrl(block.src)}
                 alt={block.alt || "Image"}
                 className="rounded-2xl shadow-md w-full max-w-full object-contain"
               />
@@ -128,6 +163,25 @@ const ContentRenderer: React.FC<{ blocks: ContentBlock[] }> = ({ blocks }) => {
               // />
               <PdfViewer url={(block as any).pdfUrl} height={700} useGoogleViewer={true} />
             );
+          case "video":
+            const youtubeData = extractYouTubeId((block as any).videoUrl);
+            if (youtubeData) {
+              const embedUrl = youtubeData.type === 'playlist'
+                ? `https://www.youtube.com/embed/videoseries?list=${youtubeData.id}`
+                : `https://www.youtube.com/embed/${youtubeData.id}`;
+              return (
+                <div key={index} className="w-full rounded-2xl shadow-md overflow-hidden">
+                  <iframe
+                    src={embedUrl}
+                    className="w-full h-[400px]"
+                    title={youtubeData.type === 'playlist' ? "YouTube Playlist" : "YouTube Video"}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  ></iframe>
+                </div>
+              );
+            }
+            return null;
           case "list":
             const ListComponent = block.ordered ? "ol" : "ul";
             const listClass = block.ordered

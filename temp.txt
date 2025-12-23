@@ -1,0 +1,31 @@
+UI/UX
+Navigation consistency: Extract the vertical nav into a shared component with a single source of truth for tabs, animation, and breakpoints. Add an “active” highlight that also works with router location to avoid state mismatch on refresh.
+Mobile polish: Ensure all tabs (not just Users) use consistent max-width containers, compact paddings, and wrap/ellipsis on long text (emails, course titles). Add bottom spacing to avoid FAB-style buttons or floating actions overlapping cards.
+Typography and spacing scale: Introduce a design tokens file (font sizes, radii, spacing) and use classes or CSS variables for consistent sizing across Student/Teacher/Admin dashboards.
+Buttons and cards: Standardize button variants (primary/secondary/ghost/destructive) and card shadows/borders. Today each section has bespoke gradients/shadows.
+Empty/loading states: Ensure every tab has a graceful empty state and skeleton loaders (courses, materials, assignments, exams, attendance, analytics). Keep them lightweight on mobile.
+Accessibility: Add aria-expanded/aria-controls on nav toggles, ensure focus rings are visible, and set icon buttons to include aria-label. Confirm color contrast for gradient text.
+Modals/drawers: Unify modal/drawer styling and animations; ensure body scroll locking on
+
+
+
+Tables/lists: Where data density is high (Users, Exams, Assignments), add a compact table/list mode on desktop with sticky headers; keep card mode for mobile.
+Theme cohesion: Reduce the number of gradient palettes; pick 1–2 accent gradients and reuse. Add a light/elevated neutral background for content areas.
+Icons and avatars: Use consistent icon sizes (16/20/24) and spacing; provide generated initials avatars when no image is available.
+Functionality / Quality
+State persistence and routing: Persist active tab in the URL (query param) so refresh/deep links restore state and improve shareability; keep localStorage as a fallback.
+Error handling and toasts: Add a global toast/snackbar system for CRUD success/errors instead of alert. Wrap data loads with inline error states and retry buttons.
+Data loading and caching: Use React Query (or SWR) for Firestore reads with caching, stale-while-revalidate, and request de-duping. Add optimistic updates for simple mutations (e.g., toggles).
+Auth/session guard: Centralize role-based route guards and session validation; avoid per-page checks. Redirect unauthenticated users uniformly.
+Validation: Form-level and field-level validation (yup/zod/react-hook-form) for user/course/exam forms, with inline errors and disabled submit while saving.
+Performance: Lazy-load heavy tabs (Exams/Analytics) and large component chunks. Code-split per dashboard route. Add image/icon preloading for repeated assets.
+Firestore queries: Add pagination/infinite scroll for Users/Exams/Announcements to avoid large fetches. Where possible, add indexes and use limit/orderBy.
+Attendance/analytics robustness: Ensure date filters are clamped and handle missing fields gracefully (avoid runtime errors like missing examId—recently fixed).
+Reuse UI primitives: Create shared components for Card, PageHeader, StatBadge, EmptyState, Skeleton, Drawer/Modal, and Button. Replace repeated Tailwind strings with these primitives to reduce divergence.
+Testing: Add smoke tests for routing and role guards; component tests for tab switching and form validation; snapshot tests for key cards/lists.
+Lint/format: Keep lints clean (currently the dashboard files are clean). Consider stricter TS (no implicit any) to catch data-shape issues from Firestore.
+Analytics export: Sanitize/guard against missing fields when exporting and add a download progress/toast for feedback.
+Accessibility for forms: Link labels/inputs, add aria-describedby for helper/error text, and ensure keyboard navigation through dropdowns/selects.
+If you want, I can start by:
+1) Refactoring the nav into a shared responsive component used by all dashboards, and
+2) Adding a small UI primitives set (Button, Card, PageShell) to normalize spacing/variants.

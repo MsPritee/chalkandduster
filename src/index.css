@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Import Design Tokens */
+@import './styles/design-tokens.css';
+
+/* Accessibility: Ensure focus rings are visible */
+@layer base {
+  *:focus-visible {
+    outline: 2px solid theme('colors.indigo.500');
+    outline-offset: 2px;
+  }
+  
+  /* Ensure gradient text has sufficient contrast */
+  .bg-clip-text {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Fallback for browsers that don't support gradient text - ensure readable text */
+  @supports not (-webkit-background-clip: text) {
+    .bg-clip-text {
+      background: none;
+      color: theme('colors.gray.900');
+    }
+  }
+}
+
 @layer base {
   body {
     @apply text-gray-800 dark:text-gray-100 bg-gray-50 dark:bg-gray-900;

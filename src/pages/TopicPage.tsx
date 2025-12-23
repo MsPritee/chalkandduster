@@ -108,8 +108,8 @@ export default function TopicPage() {
                   });
                 }}
                 className={`px-4 py-2 rounded-lg border ${selectedSection === key
-                    ? "bg-indigo-600 text-white"
-                    : "bg-white text-gray-700 hover:bg-gray-50"
+                  ? "bg-indigo-600 text-white"
+                  : "bg-white text-gray-700 hover:bg-gray-50"
                   }`}
               >
                 {section.title}
@@ -137,8 +137,8 @@ export default function TopicPage() {
                       });
                     }}
                     className={`px-3 py-2 rounded-md border ${selectedSub === sub.key
-                        ? "bg-purple-600 text-white"
-                        : "bg-white text-gray-700 hover:bg-gray-50"
+                      ? "bg-purple-600 text-white"
+                      : "bg-white text-gray-700 hover:bg-gray-50"
                       }`}
                   >
                     {sub.title}
@@ -180,7 +180,7 @@ export default function TopicPage() {
 
               {subtopic.pdfUrl && (
                 <div className="mt-4">
-                  <PdfViewer url={(subtopic as any).pdfUrl} title={`Practical Instruction Book`} height={700} useGoogleViewer={true} />
+                  <PdfViewer url={(subtopic as any).pdfUrl} title={` `} height={700} useGoogleViewer={true} />
                   {/* <a
                     href={subtopic.pdfUrl}
                     target="_blank"
