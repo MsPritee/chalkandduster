@@ -1,6 +1,6 @@
 import React from 'react';
 import Card from './Card';
-import Button from './Button';
+import Button from './global/ui/Button';
 import { Edit, Trash2, LucideIcon } from 'lucide-react';
 
 export interface Column<T> {

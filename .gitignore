@@ -7,6 +7,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+temp.txt
+adviceByKilo.txt
+
+
 node_modules
 dist
 build
@@ -26,6 +30,9 @@ firebase.json
 .firebaserc
 src/firebase.tsx
 .firebase
+
+src/data/topicDetails copy.ts
+temp.txt
 
 # Editor directories and files
 .vscode/*

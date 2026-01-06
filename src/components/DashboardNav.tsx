@@ -30,10 +30,10 @@ function DashboardNav<T extends string = string>({
   onTabChange,
   title = 'Navigation',
   theme = {
-    primary: 'from-indigo-500 to-purple-500',
-    secondary: 'from-indigo-100 to-purple-100',
-    hover: 'from-indigo-100 to-purple-100',
-    hoverSecondary: 'from-indigo-50 to-purple-50',
+    primary: 'from-primary to-accent',
+    secondary: 'from-primary/10 to-accent/10',
+    hover: 'from-surface to-surface/80',
+    hoverSecondary: 'from-surface/50 to-surface/50',
   },
   localStorageKey,
   queryParamKey = 'tab',
@@ -94,7 +94,7 @@ function DashboardNav<T extends string = string>({
       <div className="flex items-center justify-between mb-4 lg:hidden">
         <button
           onClick={() => setIsNavOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-gray-800 shadow-md hover:shadow-lg border border-gray-200 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          className="inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-text shadow-theme-md hover:shadow-theme-lg border border-border transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
           aria-label="Open navigation menu"
           aria-expanded={isNavOpen}
           aria-controls="dashboard-navigation"

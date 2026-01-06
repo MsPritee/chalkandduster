@@ -10,6 +10,7 @@ interface ModalProps {
   showCloseButton?: boolean;
   className?: string;
   ariaLabel?: string;
+  variant?: 'default' | 'gradient' | 'minimal';
 }
 
 const Modal: React.FC<ModalProps> = ({
@@ -21,6 +22,7 @@ const Modal: React.FC<ModalProps> = ({
   showCloseButton = true,
   className = '',
   ariaLabel,
+  variant = 'default',
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -86,6 +88,18 @@ const Modal: React.FC<ModalProps> = ({
     full: 'max-w-[95vw]',
   };
 
+  const variantClasses = {
+    default: 'bg-white border-gray-200',
+    gradient: 'bg-gradient-to-br from-white via-gray-50 to-blue-50 border-blue-200',
+    minimal: 'bg-white border-gray-100 shadow-xl',
+  };
+
+  const headerVariantClasses = {
+    default: 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white',
+    gradient: 'bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 text-white',
+    minimal: 'bg-gray-50 text-gray-900 border-b border-gray-200',
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -104,20 +118,26 @@ const Modal: React.FC<ModalProps> = ({
       {/* Modal Content */}
       <div
         ref={modalRef}
-        className={`relative bg-white rounded-2xl shadow-2xl w-full ${sizeClasses[size]} max-h-[90vh] overflow-hidden border border-gray-200 transform transition-all ${className}`}
+        className={`relative ${variantClasses[variant]} rounded-2xl shadow-2xl w-full ${sizeClasses[size]} max-h-[90vh] overflow-hidden border transform transition-all ${className}`}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white p-4 sm:p-6 flex items-center justify-between rounded-t-2xl">
+        <div className={`${headerVariantClasses[variant]} p-4 sm:p-6 flex items-center justify-between rounded-t-2xl`}>
           <h2
             id="modal-title"
-            className="text-xl sm:text-2xl font-bold flex items-center gap-3"
+            className={`text-xl sm:text-2xl font-bold flex items-center gap-3 ${
+              variant === 'minimal' ? 'text-gray-900' : 'text-white'
+            }`}
           >
             {title}
           </h2>
           {showCloseButton && (
             <button
               onClick={onClose}
-              className="text-white hover:text-gray-200 transition-colors p-2 hover:bg-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-500"
+              className={`transition-colors p-2 hover:bg-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                variant === 'minimal' 
+                  ? 'text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:ring-gray-500 focus:ring-offset-gray-50'
+                  : 'text-white hover:text-gray-200 focus:ring-white focus:ring-offset-indigo-500'
+              }`}
               aria-label="Close modal"
             >
               <X className="h-6 w-6" aria-hidden="true" />

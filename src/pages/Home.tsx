@@ -1,10 +1,12 @@
 import Hero from '../components/Hero';
 import ContactForm from '../components/ContactForm';
 import VideoCard from "../components/VideoCard";
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Brain, Clock, CheckCircle } from 'lucide-react';
+import Button from '../components/global/ui/Button';
 
 export default function Home() {
+  const navigate = useNavigate();
 
   const videos = [
     {
@@ -106,56 +108,58 @@ export default function Home() {
       <Hero />
       
       {/* Quiz Section */}
-      <section className="py-16 bg-indigo-50">
+      <section className="py-12 sm:py-16 bg-surface">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Test Your Knowledge</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl font-bold text-text mb-3 sm:mb-4">Test Your Knowledge</h2>
+            <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto px-4">
               Challenge yourself with our interactive quizzes on various topics. 
               Each quiz contains 10 random questions with a 10-minute time limit.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-8">
             <div className="text-center">
-              <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-lg">
-                <Brain className="h-8 w-8 text-indigo-600" />
+              <div className="bg-background rounded-full w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mx-auto mb-3 sm:mb-4 shadow-theme-md border border-border">
+                <Brain className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Multiple Topics</h3>
-              <p className="text-gray-600">Choose from Python, Mathematics, Web Development, AI, and more</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-text mb-2">Multiple Topics</h3>
+              <p className="text-sm sm:text-base text-text-secondary px-4">Choose from Python, Mathematics, Web Development, AI, and more</p>
             </div>
             <div className="text-center">
-              <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-lg">
-                <Clock className="h-8 w-8 text-indigo-600" />
+              <div className="bg-background rounded-full w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mx-auto mb-3 sm:mb-4 shadow-theme-md border border-border">
+                <Clock className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Timed Challenges</h3>
-              <p className="text-gray-600">10-minute timer to test your speed and accuracy</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-text mb-2">Timed Challenges</h3>
+              <p className="text-sm sm:text-base text-text-secondary px-4">10-minute timer to test your speed and accuracy</p>
             </div>
             <div className="text-center">
-              <div className="bg-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 shadow-lg">
-                <CheckCircle className="h-8 w-8 text-indigo-600" />
+              <div className="bg-background rounded-full w-12 h-12 sm:w-16 sm:h-16 flex items-center justify-center mx-auto mb-3 sm:mb-4 shadow-theme-md border border-border">
+                <CheckCircle className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">Instant Results</h3>
-              <p className="text-gray-600">Get immediate feedback and detailed explanations</p>
+              <h3 className="text-lg sm:text-xl font-semibold text-text mb-2">Instant Results</h3>
+              <p className="text-sm sm:text-base text-text-secondary px-4">Get immediate feedback and detailed explanations</p>
             </div>
           </div>
           
-          <div className="text-center">
-            <Link
-              to="/quiz"
-              className="inline-flex items-center px-8 py-4 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors shadow-lg"
+          <div className="text-center px-4">
+            <Button
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto max-w-xs"
+              onClick={() => navigate('/quiz')}
             >
               Start Quiz Now
-            </Link>
+            </Button>
           </div>
         </div>
       </section>
 
       {/* Latest Videos Section */}
-      <section id="latest-videos" className="py-16">
+      <section id="latest-videos" className="py-12 sm:py-16">
         <div className="container-custom">
-          <h2 className="text-3xl font-bold mb-8">Latest Videos</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-center px-4">Latest Videos</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 px-4">
             {videos.map((video) => (
               <VideoCard
                 key={video.id}
@@ -169,9 +173,9 @@ export default function Home() {
       </section>
       
       {/* Contact Section */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-12 sm:py-16 bg-surface">
         <div className="container-custom">
-          <div className="max-w-xl mx-auto">
+          <div className="max-w-xl mx-auto px-4">
             <ContactForm />
           </div>
         </div>

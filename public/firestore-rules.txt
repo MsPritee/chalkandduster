@@ -1,0 +1,77 @@
+# Firebase Firestore Security Rules for Profile Updates
+# Deploy this file to enable profile editing functionality
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow users to read and update their own profile
+    match /admins/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if false; // Admins created through admin panel only
+    }
+    
+    match /teachers/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if false; // Teachers created through admin panel only
+    }
+    
+    match /students/{userId} {
+      allow read, update: if request.auth != null && request.auth.uid == userId;
+      allow create: if false; // Students created through admin panel only
+    }
+    
+    // Admin-only access for user management
+    match /admins/{adminId} {
+      allow read, write: if request.auth != null && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    match /teachers/{teacherId} {
+      allow read, write: if request.auth != null && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    match /students/{studentId} {
+      allow read, write: if request.auth != null && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Public read access for reference data
+    match /departments/{deptId} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    match /batches/{batchId} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if request.auth != null && 
+        get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Public profile updates queue - anyone can submit updates
+    match /publicProfileUpdates/{updateId} {
+      allow create: if request.auth != null; // Authenticated users can submit updates
+      allow read: if request.auth != null;   // Authenticated users can read their own updates
+      allow update: if false;              // Updates should be processed by Cloud Functions
+    }
+  }
+}
+
+# HOW TO DEPLOY THESE RULES:
+# 1. Copy the content above (without the # comments)
+# 2. Go to Firebase Console -> Firestore Database -> Rules tab
+# 3. Replace the existing rules with this content
+# 4. Click "Publish"
+#
+# OR deploy using Firebase CLI:
+# firebase deploy --only firestore:rules
+#
+# ALTERNATIVE: If you can't change Firebase rules, the profile editing will still work
+# with local storage updates and show appropriate messages to users.

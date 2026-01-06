@@ -1,6 +1,6 @@
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
-import Button from './Button';
+import Button from './global/ui/Button';
 
 interface EmptyStateProps {
   icon: LucideIcon;
@@ -35,17 +35,17 @@ const EmptyState: React.FC<EmptyStateProps> = ({
 
   const bgClasses = variant === 'minimal'
     ? 'bg-transparent'
-    : 'bg-gradient-to-br from-gray-50 via-gray-50 to-gray-100 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900';
+    : 'bg-gradient-to-br from-surface via-surface/50 to-surface';
 
   return (
-    <div className={`text-center ${paddingClasses} ${bgClasses} rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700 px-4 ${className}`}>
+    <div className={`text-center ${paddingClasses} ${bgClasses} rounded-2xl border-2 border-dashed border-border px-4 ${className}`}>
       <div className="animate-pulse">
-        <Icon className={`${iconSizeClasses[iconSize]} text-gray-400 dark:text-gray-500 mx-auto mb-4 sm:mb-6`} />
+        <Icon className={`${iconSizeClasses[iconSize]} text-text-secondary mx-auto mb-4 sm:mb-6`} />
       </div>
-      <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2 sm:mb-3">
+      <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-text mb-2 sm:mb-3">
         {title}
       </h3>
-      <p className="text-sm sm:text-base lg:text-lg text-gray-600 dark:text-gray-400 mb-4 sm:mb-6 sm:mb-8 px-2 max-w-md mx-auto">
+      <p className="text-sm sm:text-base lg:text-lg text-text-secondary mb-4 sm:mb-6 sm:mb-8 px-2 max-w-md mx-auto">
         {description}
       </p>
       {actionLabel && onAction && (

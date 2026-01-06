@@ -1,3 +1,5 @@
+import logger from '../utils/logger';
+
 export interface GeneratedQuestion {
   questionText: string;
   options: string[];
@@ -82,7 +84,7 @@ Return ONLY a JSON array where each item has:
     if (!currentProvider.available) continue;
 
     try {
-      console.log(`Trying AI provider: ${currentProvider.name}`);
+      logger.log(`Trying AI provider: ${currentProvider.name}`);
       const content = await tryProvider(currentProvider.name, currentProvider.key || null, systemPrompt, userPrompt, {
         ollamaModel,
         ollamaBase,
@@ -92,12 +94,12 @@ Return ONLY a JSON array where each item has:
       });
 
       if (content) {
-        console.log(`Successfully generated questions with ${currentProvider.name}`);
+        logger.log(`Successfully generated questions with ${currentProvider.name}`);
         return parseAndValidateQuestions(content, count, level);
       }
     } catch (error) {
       const errorMsg = `${currentProvider.name}: ${error instanceof Error ? error.message : 'Unknown error'}`;
-      console.warn(`Provider ${currentProvider.name} failed:`, errorMsg);
+      logger.warn(`Provider ${currentProvider.name} failed:`, errorMsg);
       lastError = errorMsg;
       continue; // Try next provider
     }

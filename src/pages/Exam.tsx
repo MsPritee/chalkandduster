@@ -6,6 +6,7 @@ import { addDoc, collection, getDocs, query, where } from "firebase/firestore";
 import * as XLSX from 'xlsx';
 import examData from '../data/examData';
 import Loader from '../components/Loader';
+import logger from '../utils/logger';
 
 interface Question {
   questionText: string;
@@ -60,6 +61,9 @@ const Exam: React.FC = () => {
   const [attemptNumber, setAttemptNumber] = useState(1);
   const [previousAttempts, setPreviousAttempts] = useState<any[]>([]);
   const [marksPerQuestion, setMarksPerQuestion] = useState<number[]>([]);
+  const [savingStatus, setSavingStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const [draftId, setDraftId] = useState<string | null>(null);
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Function to shuffle array using Fisher-Yates algorithm
   const shuffleArray = (array: any[], seed?: string) => {
@@ -174,7 +178,7 @@ const Exam: React.FC = () => {
         setExamAvailable(isAvailable);
 
         // Check if exam is assigned to specific students (will be validated when user enters name)
-        console.log("Exam assignment criteria:", {
+        logger.log("Exam assignment criteria:", {
           assignedToAll: exam.assignedToAll,
           assignedPrograms: exam.assignedPrograms,
           assignedYears: exam.assignedYears,
@@ -204,7 +208,7 @@ const Exam: React.FC = () => {
             }
           }
         } catch (attemptsError) {
-          console.warn("Could not read previous attempts, assuming none:", attemptsError);
+          logger.warn("Could not read previous attempts, assuming none:", attemptsError);
           // Assume no previous attempts if we can't read them
           setPreviousAttempts([]);
           setAttemptNumber(1);
@@ -213,7 +217,7 @@ const Exam: React.FC = () => {
         // Generate random questions for this user when they enter their name
         setSelectedQuestions(exam.questions); // Initially set all questions, will be randomized when user starts
       } catch (error) {
-        console.error("Error loading exam:", error);
+        logger.error("Error loading exam:", error);
         navigate('/exam');
       } finally {
         setLoading(false);
@@ -328,7 +332,7 @@ const Exam: React.FC = () => {
           const studentDoc = studentSnapshot.docs[0];
           studentData = studentDoc.data();
         } catch (error) {
-          console.error('Error checking student eligibility:', error);
+          logger.error('Error checking student eligibility:', error);
           alert('Unable to verify exam eligibility. Please try again.');
           return;
         }

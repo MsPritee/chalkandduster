@@ -8,8 +8,8 @@ export default function Contact() {
       <div className="container-custom">
         {/* Hero Section */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold mb-4">Get in Touch</h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          <h1 className="text-4xl font-bold mb-4 text-text">Get in Touch</h1>
+          <p className="text-xl text-text-secondary max-w-3xl mx-auto">
             Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
           </p>
         </div>
@@ -17,8 +17,8 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 h-full">
           {/* Contact Information */}
           <div className="flex flex-col h-full">
-            <div className="bg-white rounded-xl shadow-lg p-8 flex-grow">
-              <h2 className="text-2xl font-semibold mb-6">Contact Information</h2>
+            <div className="bg-surface border border-border rounded-xl shadow-theme-md p-8 flex-grow">
+              <h2 className="text-2xl font-semibold mb-6 text-text">Contact Information</h2>
               
 
               <div className="space-y-6">
@@ -27,12 +27,12 @@ export default function Contact() {
                   href="https://www.youtube.com/@chalkandduster_kbb"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center p-3 gap-4 text-gray-600 hover:text-red-600 transition-all"
+                  className="flex items-center p-3 gap-4 text-text-secondary hover:text-error transition-all"
                 >
-                  <div className="p-3 bg-red-100 rounded-lg">
-                    <Youtube className="h-6 w-6 text-red-600" />
+                  <div className="p-3 bg-error/10 rounded-lg border border-border">
+                    <Youtube className="h-6 w-6 text-error" />
                   </div>
-                  <span className="font-semibold">YouTube</span>
+                  <span className="font-semibold text-text">YouTube</span>
                 </a>
 
                 {/* Instagram */}
@@ -40,12 +40,12 @@ export default function Contact() {
                   href="https://instagram.com/chalkandduster_kbb"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center p-3 gap-4 text-gray-600 hover:text-pink-500 transition-all"
+                  className="flex items-center p-3 gap-4 text-text-secondary hover:text-accent transition-all"
                 >
-                  <div className="p-3 bg-pink-100 rounded-lg">
-                    <Instagram className="h-6 w-6 text-pink-500" />
+                  <div className="p-3 bg-accent/10 rounded-lg border border-border">
+                    <Instagram className="h-6 w-6 text-accent" />
                   </div>
-                  <span className="font-semibold">Instagram</span>
+                  <span className="font-semibold text-text">Instagram</span>
                 </a>
 
                  {/* YouTube */}
@@ -53,33 +53,16 @@ export default function Contact() {
                   href="https://www.youtube.com/@codewithpritee"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center p-3 gap-4 text-gray-600 hover:text-red-600 transition-all"
+                  className="flex items-center p-3 gap-4 text-text-secondary hover:text-error transition-all"
                 >
-                  <div className="p-3 bg-red-100 rounded-lg">
-                    <Youtube className="h-6 w-6 text-red-600" />
+                  <div className="p-3 bg-error/10 rounded-lg border border-border">
+                    <Youtube className="h-6 w-6 text-error" />
                   </div>
-                  <span className="font-semibold">YouTube</span>
+                  <span className="font-semibold text-text">YouTube</span>
                 </a>
-
-                {/* Twitter */}
-                {/* <a
-                  href="https://twitter.com/your-twitter-handle"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center p-3 gap-4 text-gray-600 hover:text-blue-500 transition-all"
-                >
-                  <div className="p-3 bg-blue-100 rounded-lg">
-                    <Twitter className="h-6 w-6 text-blue-500" />
-                  </div>
-                  <span className="font-semibold">Twitter</span>
-                </a> */}
               </div>
             </div>
           </div>
-
-              
-
-           
 
           {/* Contact Form */}
           <div>

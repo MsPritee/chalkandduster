@@ -1,82 +1,70 @@
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'destructive' | 'outline';
+interface ButtonProps {
+  onClick?: () => void;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   icon?: LucideIcon;
   iconPosition?: 'left' | 'right';
-  fullWidth?: boolean;
-  isLoading?: boolean;
+  disabled?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  className?: string;
   children: React.ReactNode;
 }
 
 const Button: React.FC<ButtonProps> = ({
+  onClick,
   variant = 'primary',
   size = 'md',
   icon: Icon,
   iconPosition = 'left',
-  fullWidth = false,
-  isLoading = false,
-  children,
+  disabled = false,
+  type = 'button',
   className = '',
-  disabled,
-  ...props
+  children,
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white disabled:opacity-50 disabled:cursor-not-allowed';
+  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
   
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:from-indigo-600 hover:to-purple-600 shadow-lg hover:shadow-xl transform hover:scale-105 focus:ring-indigo-500',
-    secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 shadow-md hover:shadow-lg focus:ring-gray-500',
-    ghost: 'bg-transparent text-gray-700 hover:bg-gray-100 focus:ring-gray-500',
-    destructive: 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700 shadow-lg hover:shadow-xl transform hover:scale-105 focus:ring-red-500',
-    outline: 'border-2 border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-300 focus:ring-gray-500',
+    primary: 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white hover:from-indigo-600 hover:to-purple-600 focus:ring-indigo-500 shadow-lg hover:shadow-xl',
+    secondary: 'bg-gradient-to-r from-gray-100 to-gray-200 text-gray-900 hover:from-gray-200 hover:to-gray-300 focus:ring-gray-500',
+    outline: 'border-2 border-gray-300 text-gray-700 hover:bg-gray-50 focus:ring-gray-500',
+    ghost: 'text-gray-700 hover:bg-gray-100 focus:ring-gray-500',
+    danger: 'bg-gradient-to-r from-red-500 to-red-600 text-white hover:from-red-600 hover:to-red-700 focus:ring-red-500 shadow-lg hover:shadow-xl',
   };
 
   const sizeClasses = {
-    sm: 'px-3 py-2 text-xs gap-1.5',
-    md: 'px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base gap-2',
-    lg: 'px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg gap-2',
+    sm: 'px-3 py-1.5 text-sm',
+    md: 'px-4 py-2 text-base',
+    lg: 'px-6 py-3 text-lg',
   };
 
-  const iconSizeClasses = {
-    sm: 'h-4 w-4',
-    md: 'h-4 w-4 sm:h-5 sm:w-5',
-    lg: 'h-5 w-5 sm:h-6 sm:w-6',
-  };
+  const disabledClasses = disabled ? 'opacity-50 cursor-not-allowed' : '';
 
   const classes = `
     ${baseClasses}
     ${variantClasses[variant]}
     ${sizeClasses[size]}
-    ${fullWidth ? 'w-full' : ''}
+    ${disabledClasses}
     ${className}
   `.trim().replace(/\s+/g, ' ');
 
+  const iconElement = Icon ? <Icon className="w-4 h-4" /> : null;
+  const iconSpacing = iconPosition === 'left' ? 'mr-2' : 'ml-2';
+
   return (
     <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
       className={classes}
-      disabled={disabled || isLoading}
-      {...props}
     >
-      {isLoading ? (
-        <>
-          <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          <span>Loading...</span>
-        </>
-      ) : (
-        <>
-          {Icon && iconPosition === 'left' && <Icon className={iconSizeClasses[size]} />}
-          <span>{children}</span>
-          {Icon && iconPosition === 'right' && <Icon className={iconSizeClasses[size]} />}
-        </>
-      )}
+      {Icon && iconPosition === 'left' && <span className={iconSpacing}>{iconElement}</span>}
+      {children}
+      {Icon && iconPosition === 'right' && <span className={iconSpacing}>{iconElement}</span>}
     </button>
   );
 };
 
 export default Button;
-

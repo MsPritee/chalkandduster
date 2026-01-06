@@ -1081,12 +1081,12 @@ SUB1:
                         description: "Visual mind map summarizing key concepts of IT Act introduction.",
                         pdfUrl: "https://drive.google.com/file/d/1tjlf2kOCckwfbdffleIC5qWK5Iswo2TS/view?usp=sharing"
                     },
-                    // {
-                    //     key: "ppt-unit-2",
-                    //     title: "PPT: Unit 2 - Electronic Governance and Digital Signatures",
-                    //     description: "Presentation slides on electronic governance, digital signatures, and certifying authorities.",
-                    //     pdfUrl: ""
-                    // },
+                    {
+                        key: "ppt-unit-2",
+                        title: "PPT: Unit 2 - Electronic Governance and Digital Signatures",
+                        description: "Presentation slides on electronic governance, digital signatures, and certifying authorities.",
+                        pdfUrl: "https://drive.google.com/file/d/1NLTejW2ty5_vdK_eNEoI_GJJCQr2sQAL/view?usp=drive_link"
+                    },
                     // {
                     //     key: "mindmap-unit-2",
                     //     title: "Mind Map: Unit 2 - Electronic Governance and Digital Signatures",

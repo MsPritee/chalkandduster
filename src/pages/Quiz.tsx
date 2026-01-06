@@ -8,6 +8,8 @@ import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import emailjs from '@emailjs/browser';
 import { generateQuizQuestions } from '../services/ai';
 import Loader from '../components/Loader';
+import UniversalCard from '../components/UniversalCard';
+import logger from '../utils/logger';
 
 interface Question {
   questionText: string;
@@ -144,8 +146,8 @@ const Quiz: React.FC = () => {
 
   // Step 1: User selects topic → prepare questions, then ask for name
   const startQuiz = async (topic: string, unit: string | null = null) => {
-    console.log('startQuiz called with topic:', topic, 'unit:', unit);
-    console.log('Setting generatingQuestions to true');
+    logger.log('startQuiz called with topic:', topic, 'unit:', unit);
+    logger.log('Setting generatingQuestions to true');
     setGeneratingQuestions(true);
 
     try {
@@ -182,25 +184,25 @@ const Quiz: React.FC = () => {
       }
       // Try to generate questions using AI
       const generatedQuestions = await generateQuizQuestions(content, questionCount, selectedLevel);
-      console.log('Generated questions:', generatedQuestions.length);
-      console.log('Selected level:', selectedLevel);
-      console.log('Question levels:', generatedQuestions.map(q => q.level));
+      logger.log('Generated questions:', generatedQuestions.length);
+      logger.log('Selected level:', selectedLevel);
+      logger.log('Question levels:', generatedQuestions.map(q => q.level));
 
       setCurrentQuestions(generatedQuestions);
       setSelectedAnswers(new Array(questionCount).fill(-1));
       setSelectedTopic(topic);
       setSelectedUnit(unit);
     } catch (error) {
-      console.error('Failed to generate questions with AI:', error);
+      logger.error('Failed to generate questions with AI:', error);
       // Fallback to static data
       const quiz = quizData.quizzes.find((q: Quiz) => q.topic === topic);
-      console.log('Falling back to static quiz:', quiz);
+      logger.log('Falling back to static quiz:', quiz);
       if (quiz) {
         const filteredQuestions = quiz.questions.filter((q: Question) => q.level === selectedLevel || !q.level);
         const shuffledQuestions = [...filteredQuestions].sort(() => Math.random() - 0.5);
         const selectedQuestions = shuffledQuestions.slice(0, questionCount);
-        console.log('Selected questions:', selectedQuestions.length);
-        console.log('First question sample:', selectedQuestions[0]);
+        logger.log('Selected questions:', selectedQuestions.length);
+        logger.log('First question sample:', selectedQuestions[0]);
 
         setCurrentQuestions(selectedQuestions);
         setSelectedAnswers(new Array(questionCount).fill(-1));
@@ -208,7 +210,7 @@ const Quiz: React.FC = () => {
         setSelectedUnit(unit);
       }
     } finally {
-      console.log('Setting generatingQuestions to false');
+      logger.log('Setting generatingQuestions to false');
       setGeneratingQuestions(false);
     }
   };
@@ -228,7 +230,7 @@ const Quiz: React.FC = () => {
       return;
     }
     setNameError('');
-    console.log('handleConfirmName called, starting quiz');
+    logger.log('handleConfirmName called, starting quiz');
 
     // Generate questions
     await startQuiz(selectedTopic!, quizType === 'unit-wise' ? selectedUnit : null);
@@ -349,7 +351,7 @@ const Quiz: React.FC = () => {
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
 
-    console.log('EmailJS config:', { serviceId, templateId, publicKey: publicKey ? '***' : 'missing' });
+    logger.log('EmailJS config:', { serviceId, templateId, publicKey: publicKey ? '***' : 'missing' });
 
     if (!serviceId || !templateId || !publicKey) {
       setEmailError('Email service is not configured. Please set EmailJS environment variables.');
@@ -374,11 +376,11 @@ const Quiz: React.FC = () => {
 
     try {
       setEmailSending(true);
-      console.log('Sending email with params:', templateParams);
+      logger.log('Sending email with params:', templateParams);
       await emailjs.send(serviceId, templateId, templateParams, publicKey);
       setEmailSent(true);
     } catch (e: any) {
-      console.error('EmailJS error:', e);
+      logger.error('EmailJS error:', e);
       if (e.status === 412) {
         setEmailError('Email service configuration error. Please check EmailJS setup and domain permissions.');
       } else if (e.status === 400) {
@@ -416,12 +418,11 @@ const Quiz: React.FC = () => {
   // Topic selection
   if (!quizStarted && !awaitingName) {
     return (
-      <div className="min-h-screen bg-gray-50 py-12">
+      <div className="min-h-screen bg-background py-12">
         {/* Global Loading Overlay */}
         {generatingQuestions && (
           <Loader
             size="lg"
-            // variant="spinner"
             color="indigo"
             message="Generating your personalized quiz questions..."
             overlay={true}
@@ -431,8 +432,8 @@ const Quiz: React.FC = () => {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">Quiz Center</h1>
-              <p className="text-lg text-gray-600">Select a category and topic to start your personalized quiz</p>
+              <h1 className="text-4xl font-bold text-text mb-4">Quiz Center</h1>
+              <p className="text-lg text-text-secondary">Select a category and topic to start your personalized quiz</p>
             </div>
 
             <div className="flex flex-wrap gap-4 mb-8 justify-center">
@@ -440,10 +441,10 @@ const Quiz: React.FC = () => {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-6 py-2 rounded-full ${
+                  className={`px-6 py-2 rounded-full border transition-colors ${
                     selectedCategory === cat
-                      ? "bg-indigo-600 text-white"
-                      : "bg-white text-gray-700 hover:bg-gray-50"
+                      ? "bg-primary text-white border-primary"
+                      : "bg-surface text-text hover:bg-surface/80 border-border"
                   }`}
                 >
                   {cat}
@@ -453,14 +454,14 @@ const Quiz: React.FC = () => {
 
             <div className="relative mb-8">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Search className="h-5 w-5 text-gray-400" />
+                <Search className="h-5 w-5 text-text-secondary" />
               </div>
               <input
                 type="text"
                 placeholder="Search for a topic..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="block w-full pl-10 pr-3 py-3 border border-border rounded-lg leading-5 bg-background placeholder-text-secondary focus:outline-none focus:placeholder-text-text focus:ring-2 focus:ring-primary focus:border-primary"
               />
             </div>
 
@@ -468,36 +469,36 @@ const Quiz: React.FC = () => {
               {filteredTopics.map((topic) => {
                 const topicData = topicDetails[topic];
                 const Icon = topicData.icon;
+                
+                // Convert to UniversalCard quiz data format
+                const quizCardData = {
+                  type: 'quiz' as const,
+                  title: topicData.title,
+                  description: topicData.description,
+                  questionCount: 10, // Default question count
+                  timeLimit: 10, // 10 minutes as shown in original
+                  // difficulty: 'medium' as const, // Default difficulty
+                  icon: <Icon className="h-6 w-6 text-primary" />,
+                  onStart: () => {
+                    setSelectedTopic(topic);
+                    setAwaitingName(true);
+                  }
+                };
+
                 return (
-                  <div
+                  <UniversalCard 
                     key={topic}
-                    className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow cursor-pointer"
-                    onClick={() => {
-                      setSelectedTopic(topic);
-                      setAwaitingName(true);
-                    }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 bg-indigo-50 rounded-lg">
-                        <Icon className="h-6 w-6 text-indigo-600" />
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold mb-2">{topicData.title}</h3>
-                        <p className="text-gray-600 mb-4">{topicData.description}</p>
-                        <div className="flex items-center text-sm text-gray-500">
-                          <Clock className="h-4 w-4 mr-2" />
-                          <span>10 minutes</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    data={quizCardData}
+                    variant="default"
+                    hover={true}
+                  />
                 );
               })}
             </div>
 
             {filteredTopics.length === 0 && searchTerm && (
               <div className="text-center py-8">
-                <p className="text-gray-500">No topics found matching "{searchTerm}"</p>
+                <p className="text-text-secondary">No topics found matching "{searchTerm}"</p>
               </div>
             )}
           </div>
@@ -512,30 +513,30 @@ const Quiz: React.FC = () => {
     const units = topicData?.sections?.importantQuestions?.subtopics?.map(s => s.title) || [];
 
     return (
-      <div className="min-h-screen bg-gray-50 py-12">
+      <div className="min-h-screen bg-background py-12">
         <div className="container-custom">
           <div className="max-w-xl mx-auto">
-            <div className="bg-white rounded-lg shadow-lg p-8">
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">Enter Your Name</h1>
-              <p className="text-gray-600 mb-6">
+            <div className="bg-surface border border-border rounded-lg shadow-theme-md p-8">
+              <h1 className="text-2xl font-bold text-text mb-2">Enter Your Name</h1>
+              <p className="text-text-secondary mb-6">
                 You selected <span className="font-semibold">{selectedTopic}</span>{selectedUnit ? ` - ${selectedUnit}` : ''}. Please enter your name to begin.
               </p>
 
-              <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-              <div className="flex items-center border border-gray-300 rounded-lg px-3 py-2 mb-2">
-                <User className="h-5 w-5 text-gray-400 mr-2" />
+              <label className="block text-sm font-medium text-text mb-1">Name</label>
+              <div className="flex items-center border border-border rounded-lg px-3 py-2 mb-2 bg-background">
+                <User className="h-5 w-5 text-text-secondary mr-2" />
                 <input
                   type="text"
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full outline-none"
+                  className="w-full outline-none bg-background text-text"
                 />
               </div>
-              {nameError && <p className="text-sm text-red-600 mb-3">{nameError}</p>}
+              {nameError && <p className="text-sm text-error mb-3">{nameError}</p>}
 
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Select Quiz Type</label>
+                <label className="block text-sm font-medium text-text mb-2">Select Quiz Type</label>
                 <div className="space-y-3">
                   <label className="flex items-center">
                     <input
@@ -546,7 +547,7 @@ const Quiz: React.FC = () => {
                       onChange={() => setQuizType('overall')}
                       className="mr-3"
                     />
-                    <span className="text-gray-900">Overall Quiz (Entire Topic)</span>
+                    <span className="text-text">Overall Quiz (Entire Topic)</span>
                   </label>
                   <label className="flex items-center">
                     <input
@@ -557,7 +558,7 @@ const Quiz: React.FC = () => {
                       onChange={() => setQuizType('unit-wise')}
                       className="mr-3"
                     />
-                    <span className="text-gray-900">Unit-wise Quiz</span>
+                    <span className="text-text">Unit-wise Quiz</span>
                   </label>
                 </div>
               </div>

@@ -9,7 +9,7 @@ export interface CardProps {
   onClick?: () => void;
 }
 
-const Card: React.FC<CardProps> = ({
+const Card = React.memo<CardProps>(({
   children,
   variant = 'default',
   padding = 'md',
@@ -20,10 +20,10 @@ const Card: React.FC<CardProps> = ({
   const baseClasses = 'rounded-2xl transition-all duration-300';
   
   const variantClasses = {
-    default: 'bg-white border border-gray-200 shadow-lg',
-    elevated: 'bg-gray-50 border border-gray-200 shadow-xl',
-    outlined: 'bg-white border-2 border-gray-200 shadow-md',
-    gradient: 'bg-white border border-gray-200 shadow-xl',
+    default: 'bg-surface border border-border shadow-theme-md',
+    elevated: 'bg-surface border border-border shadow-theme-lg',
+    outlined: 'bg-background border-2 border-border shadow-theme-md',
+    gradient: 'bg-gradient-to-br from-background via-surface to-primary/10 border border-border shadow-theme-lg',
   };
 
   const paddingClasses = {
@@ -34,7 +34,7 @@ const Card: React.FC<CardProps> = ({
   };
 
   const hoverClasses = hover 
-    ? 'hover:shadow-2xl hover:transform hover:scale-[1.01] cursor-pointer' 
+    ? 'hover:shadow-theme-xl hover:transform hover:scale-[1.01] cursor-pointer' 
     : '';
 
   const classes = `
@@ -53,7 +53,9 @@ const Card: React.FC<CardProps> = ({
       {children}
     </Component>
   );
-};
+});
+
+Card.displayName = 'Card';
 
 export default Card;
 
